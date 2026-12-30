@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gem Recut • Bench notebook</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 4%;max-width:1120px;background:#f4f3ef;color:#143539;font:15px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #c7d2cf;padding-bottom:15px}b{font-weight:600}h1,h2{font:normal 36px Georgia;margin:6px 0 16px}h2{font-size:24px}small, label{font-size:13px;color:#456365}main,.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}main{margin:18px 0;align-items:start;grid-template-columns:4fr 5fr}section{padding:20px;background:white;border-radius:17px;margin-bottom:14px}input,select,button{border:1px solid #ccd6d3;border-radius:9px;background:white;font:inherit;color:inherit;padding:10px;max-width:100%}input,select{display:block;width:100%;font-size:16px;margin-top:4px}button{cursor:pointer;font-size:14px}button:hover{border-color:#198771}#save{background:#156456;color:white}.hero{background:#0f3038;color:white}.hero small{color:#b2d7d3}.hero b{font:28px Georgia;color:#99ead6;display:block}svg{width:100%;display:block}p{margin:10px 0;font-size:14px}article{border-top:1px solid #dce4df;padding:10px 0;overflow-wrap:anywhere}.tag{letter-spacing:2px;font-size:11px;font-weight:bold}#note{color:#99612b}#tip{background:#eef5f2;padding:12px;border-radius:8px}output{color:#156456;font-weight:bold}label{min-width:0}@media(max-width:740px){main{display:block}body{padding:15px}section{padding:16px}h1{font-size:29px}.hero b{font-size:23px}}
+</style>
+<header><b>◇ &nbsp; GEM RECUT &nbsp; <small>v0.1</small></b><nav><button id="fresh">New stone</button><button id="demo">Example</button><button id="save">Save case</button></nav></header>
+<section id=scanSummary hidden style="background:#def2e8;margin-top:12px"><small>IMPORTED FROM SCAN</small><h2 id=source></h2><b id=facts></b><p id=why></p><small id=check></small></section><main><div><section><div class=tag>01 &nbsp; / &nbsp; STONE</div><h1>Recut assessment</h1>
+<form id="stone"><label>Stone name<input name="title" required value="Sapphire · example"></label><p id=note>Illustrative measurements and prices. Replace with your own.</p>
+<div class=grid id=measure></div><br><label>What do you see?<select name=defect><option>Face-up window</option><option>Dark center</option><option>Surface wear</option><option>Uneven reflections</option><option>Fracture or chip</option><option>Unsure</option></select></label>
+<p id=tip></p><label>Bench notes<input name=notes placeholder="Color zones, report, video timestamp…"></label></form></section>
+<section><h2>Price assumptions · USD</h2><div id=market class=grid></div><p><small>Use comparable stones with similar treatment and color. Enter net resale estimates after selling fees. Include testing and cutting in costs.</small></p></section></div>
+<div><section class=hero><div class=tag>02 &nbsp; / &nbsp; PAVILION SECTION</div><noscript><svg style="display:block;width:100%;max-height:220px" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><g stroke="#a2dafe" stroke-linejoin="round"><path fill="#276fc8" d="M38 65L101 22H219L282 65L160 163Z"/><path fill="#113461" d="M38 65L160 163L282 65Z"/><path fill="#649cef" d="M101 22L160 65L219 22Z"/><path fill="#204997" d="M101 22L92 65H160L228 65L219 22L160 65Z"/><path fill="#3374ba" d="M92 65L160 163L228 65Z"/></g></svg>Open in Safari or Chrome to calculate the recut.</noscript><svg viewBox="0 0 340 200" role=img aria-label="Current and proposed pavilion cross sections" id=plot></svg><div class=grid><div><small>Maximum new width</small><b id=span></b></div><div><small>Round face area lost</small><b id=loss></b></div></div><p id=explain></p><small>Dashed outline = current profile. Mint = proposed cut. Straight sides, centered point, fixed girdle plane. Width comparison only. Long-axis and corner clearance are untested. Crown fit, flaws and polishing allowance require inspection.</small></section>
+<section><div class=tag>03 &nbsp; / &nbsp; VALUE</div><h2>Keep or recut?</h2><div id=result aria-live=polite></div><p><small>Weight retention is your independent estimate. The section alone cannot predict carat yield or light return. Prices are manual scenarios.</small></p></section>
+<section><div class=line><h2>Casebook</h2><button id=exporter>Export JSON</button></div><small>Saved in this browser only. Reopen a case to try a variation.</small><p id=statusMsg role=status></p><div id=historyBox></div></section></div></main>
+<script src="dollars.js?v=19"></script>
+<script>
+const $=id=>document.getElementById(id), f=$('stone'), el=n=>f.elements.namedItem(n);
+const fields=[['w','Width (mm)',8],['d','Pavilion depth (mm)',3],['angle','Target slope (°)',41],['ct','Current weight (ct)',2],['ask','Asking price ($)',380],['keep','As-is resale, total ($)',450],['cost','Recut costs, total ($)',85],['rate','Recut resale per ct ($)',400],['yieldPct','Weight retained (%)',70]];
+fields.forEach(([k,label,v],i)=>$(i<4?'measure':'market').insertAdjacentHTML('beforeend','<label>'+label+'<input form=stone required type=number inputmode=decimal step=any name='+k+' min='+(i<4||i===8?0.001:0)+' max='+(i===2?89.99:i===8?100:1e10)+' value='+v+'></label>'));
+$('measure').insertAdjacentHTML('afterend','<small>Measure from the bottom of the girdle to the tip. Exclude crown and girdle.</small>');
+let cases=[];try{cases=JSON.parse(localStorage.getItem('recut-v1')||'[]').map(Dollars.normalize)}catch{}
+const data=()=>({...Object.fromEntries(new FormData(f)),currency:'USD'});
+let scan=null;
+function blank(){
+ f.reset();for(let i of f.elements)if(i.tagName==='INPUT')i.value='';
+ el('defect').selectedIndex=5;
+}
+function suitable(p){return p.ratio<=3.5&&!p.unstable&&!p.ring&&(p.ratio<=1.10||(p.shape&&p.shape!=="Round"))&&!(p.side?.mm&&p.width&&Math.abs(p.side.mm/p.width-1)>.10)}
+function importScan(p){
+ if(!p){scan=null;blank();run();return}
+ let same=scan?.id===p.id;
+ if(!same){blank();el('title').value=p.demo?'Ring demo':(p.ring?'Mounted':'Loose')+' stone · '+p.id}
+ scan=p;
+ el('w').value=p.width&&!p.unstable?p.width.toFixed(2):'';
+ el('d').value=suitable(p)&&p.side?.mm?(p.side.mm*p.side.ratio).toFixed(2):'';
+ el('angle').value=suitable(p)?(p.angle||''):'';
+ run();window.scrollTo(0,0)
+}
+function describe(){
+ let p=scan;
+ $('scanSummary').hidden=!p;
+ if(!p)return;
+ let s=p.side;
+ $('source').textContent=(p.demo?'Synthetic demo':p.ring?'Mounted stone':'Loose stone')+' · '+(p.shape||'Unconfirmed outline')+' · '+p.material+' assumed';
+ $('facts').textContent='L/W '+p.ratio.toFixed(2)+(p.width?' · '+p.length.toFixed(2)+' × '+p.width.toFixed(2)+' mm':' · no size reference')+(s?' · depth '+(s.ratio*100).toFixed(1)+'% of profile span · slope ≈ '+s.angle.toFixed(1)+'°'+(s.mm?' · '+(s.mm*s.ratio).toFixed(2)+' mm deep':''):'');
+ $('why').textContent=p.unstable?'Frame measurements disagree. Retake before calculating.':p.ring?'The setting can obscure the rim and base. Visible proportions only. No recut or yield estimate.':p.ratio>1.1&&(!p.shape||p.shape==='Round')?'Confirm the elongated shape in the lab.':!suitable(p)?'Face and side spans disagree by over 10%. Retake both views with the same scale.':!s?'Add a level short-width side view to estimate depth.':!p.width?'Using the profile ratio to estimate relative width. Include a US quarter for millimeters.':'Short-width section only. Check the detected boundaries before relying on the result.';
+ if(suitable(p))$('why').textContent+=' '+(p.angle?'Model depth angle only.':'Enter a scenario angle or open this outline in the lab first.')+' Assumes a symmetric section across the width. Actual end facets, corners and yield require separate checks.';
+ $('check').textContent=p.review||'Single frame · estimates only';
+}
+function blocked(message){
+ $('plot').hidden=true;$('plot').style.display='none';$('span').textContent=$('loss').textContent='—';$('explain').textContent=message
+}
+
+function run(){
+describe();
+$('note').textContent=scan?'Imported values are estimates. Weight, costs and resale prices cannot be inferred from footage.':el('title').value==='Sapphire · example'?'Example only. These values are fictional.':'Analyze a video in the optical lab or enter a manual scenario. Compare width loss and resale after costs.';
+
+const a=data(),v=k=>Number(a[k]),ok=keys=>keys.every(k=>el(k).validity.valid);
+$('tip').textContent=['Check straight overhead. If the background shows only on tilt, avoid assuming a deeper cut is necessary.','Move the phone back under diffuse light. A moving shadow may be camera obstruction.','Check under magnification. Compare a repolish quote before removing extra weight.','Check the tip alignment from below and compare opposite facets under even light.','Pause before recutting. Have a cutter map the damage and usable depth.','Compare straight-on, rocking and underside views before selecting a design.'][el('defect').selectedIndex];
+let w=v('w'),d=v('d'),t=Math.tan(v('angle')*Math.PI/180),nw=Math.min(w,2*d/t),nd=nw*t/2;
+let relative=false;
+if(scan&&!suitable(scan))blocked($('why').textContent);
+else if(ok(['w','d','angle'])||(relative=!!(scan?.side&&!scan.width&&!a.w&&!a.d&&ok(['angle'])))){
+$('plot').style.display='block';$('plot').removeAttribute('hidden');
+if(relative){w=100;d=100*scan.side.ratio;nw=Math.min(w,2*d/t);nd=nw*t/2}
+
+let s=Math.min(278/w,123/d),x=w*s/2,y=d*s,u=nw*s/2,h=nd*s;
+$('plot').innerHTML='<g transform="translate(170 46)" fill="none"><path d="M0 -12V137" stroke="#496972" stroke-dasharray="3 5"/><path d="M-'+x+' 0 L0 '+y+' L'+x+' 0Z" stroke="#fff" stroke-dasharray="5 4" stroke-width="2"/><path d="M-'+u+' 0 L0 '+h+' L'+u+' 0Z" fill="#49bea94a" stroke="#83fada" stroke-width="2"/><path d="M-'+u/2+' 0L0 '+h+'L'+u/2+' 0" stroke="#84dac8"/><text y="-20" fill="white" text-anchor="middle">' +w+(relative?'%':' mm')+'</text></g>';
+$('span').textContent=relative?nw.toFixed(1)+'% of original':nw.toFixed(2)+' mm';$('loss').textContent=((1-(nw/w)**2)*100).toFixed(1)+'%';
+$('explain').textContent='Current slope ≈ '+(Math.atan(2*d/w)*180/Math.PI).toFixed(1)+'°. At '+a.angle+'°, full width requires '+(w*t/2).toFixed(2)+(relative?'% of width in depth.':' mm of pavilion depth.')}
+else blocked(scan?$('why').textContent:'Add width, pavilion depth and a target slope to compare profiles.');
+if(!ok(['ct','ask','cost','rate','yieldPct','keep']))return $('result').textContent='Complete the price fields and enter a positive weight and retention up to 100%.';
+let wt=v('ct')*v('yieldPct')/100,net=wt*v('rate')-v('cost'),diff=net-v('keep'),money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+$('result').innerHTML=[['Projected weight',wt.toFixed(3)+' ct'],['As-is resale less ask',money(v('keep')-v('ask'))],['Recut resale less costs and ask',money(net-v('ask'))],['Recut advantage over as-is',money(diff)],['Per ct to match as-is resale',money((v('keep')+v('cost'))/wt)]].map(([k,z])=>'<article class=line>'+k+'<output>'+z+'</output></article>').join('');}
+function list(){$('historyBox').replaceChildren();cases.forEach(a=>{let b=document.createElement('button');b.textContent=a.title+(a.scan?' · L/W '+a.scan.ratio.toFixed(2):'')+(a.ct?' · '+a.ct+' ct':'')+(a.ask?' · $'+Number(a.ask).toFixed(2):'');b.onclick=()=>{blank();scan=a.scan?{...a.scan,id:-1}:null;Object.entries(a).forEach(([k,v])=>{if(el(k))el(k).value=v});run();window.scrollTo(0,0)};$('historyBox').append(b)})}
+$('save').onclick=()=>{if(!el('title').reportValidity())return;for(let i of f.elements)if((i.value||i.validity.badInput)&&!i.reportValidity())return;cases.unshift({...data(),scan});try{localStorage.setItem('recut-v1',JSON.stringify(cases));$('statusMsg').textContent='Saved · '+cases.length+' cases'}catch{$('statusMsg').textContent='Session only. Export to keep a copy.'}list()};
+$('fresh').onclick=()=>{scan=null;blank();run();el('title').focus()};
+$('demo').onclick=()=>{scan=null;f.reset();run()};
+$('exporter').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cases,null,2)],{type:'application/json'}));a.download='gem-cases.json';a.click()};
+document.oninput=run;f.onsubmit=e=>e.preventDefault();blank();run();list()
+</script></html>

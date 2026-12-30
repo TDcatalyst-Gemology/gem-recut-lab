@@ -1,0 +1,26 @@
+#recommend,#film{margin-bottom:15px;background:#e2f1e7;border:1px solid #bbd6ca;border-radius:18px;padding:16px}
+#best{margin:4px 0}#chart{display:flex;gap:3px;margin:10px 0}#chart button{border:0;background:transparent;flex:1;min-width:0;padding:2px 0;border-radius:5px;font-size:11px;display:flex;flex-direction:column;justify-content:end;align-items:center;height:58px;color:#224b40}
+#chart span{width:80%;background:#93bcb0;border-radius:3px}#chart button.winner span{background:#047757}#chart button.current{outline:2px solid #ba7620}#chart button:hover{background:#ccdfd0}
+#film{background:white}#movie,#frame{width:100%;max-height:360px;object-fit:contain;background:#132d38;border-radius:10px}#film [hidden]{display:none}#film button{font-size:13px}#msg,#decision{color:#16644c}#measurements{font-weight:bold}#oP{color:#09704a}#apply{background:#125941;color:white}#apply:disabled{opacity:.55}
+@media(max-width:760px){#film .pair{display:block}#chart button{font-size:10px}#recommend{padding:11px}#film{padding:12px}#film button{padding:8px}}
+#comparison>div{display:grid;grid-template-columns:1.55fr repeat(4,1fr);text-align:right;padding:5px;font-size:13px;font-variant-numeric:tabular-nums}
+#comparison>div>*:first-child{text-align:left}#comparison>div:last-child{background:#c0e6d2;border-radius:6px;color:#095942}#comparison{margin-top:8px}#strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}figure{margin:0;text-align:center;font-size:12px;background:#102532;color:white;border-radius:6px;overflow:hidden}#series{margin:10px 0 3px}#review{font-weight:600}
+@media(max-width:520px){#comparison>div{font-size:11px;padding:5px 0}}
+.lessons{margin:12px 0;text-align:center}.lessons nav{justify-content:center;margin-top:6px}.lessons p button{border:none;color:#ffda87;padding:2px;text-decoration:underline}.lessons button{padding:7px 10px}#verdict{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:12px;background:#071b27;padding:12px;border-radius:13px;border:1px solid #41616b}#compass svg{width:100%;display:block}#headingRay{font-size:23px;margin:4px 0}#whyRay,.teach p{font-size:14px;color:#e0eeef}.trail{font-size:13px;color:#ffda87;text-align:center;padding:10px 0}.teach{background:#153341;color:#efffff;padding:12px;margin:0 0 10px;border-color:#456977}.teach p{margin:12px 0}.teach b{color:#95ebd6}
+@media(max-width:600px){#verdict{grid-template-columns:74px 1fr;padding:9px;gap:8px}#headingRay{font-size:19px}#whyRay{font-size:13px}.lessons nav{gap:4px}.lessons nav button{font-size:11px;padding:7px 6px}#labelRay{font-size:9px;letter-spacing:.8px}#model{height:205px}}
+.guide,#optics{background:#e4f2eb;border-radius:14px;padding:14px;margin:12px 0}.guide p{margin:3px 0 12px}#manual{margin:16px 0}summary{cursor:pointer;font-weight:600}#track{margin-bottom:10px}#film #nextSide{width:auto}#film [hidden]{display:none!important}#scanGem{max-width:100%}#strip figure{margin:0}#strip canvas{width:100%;height:auto}#decision:not(:empty){border-left:4px solid #167459;padding-left:12px}
+#gallery,#tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:5px;margin:12px 0}#gallery button,#tray button{padding:6px 2px;border-radius:10px;font-size:12px}#gallery svg,#tray canvas{display:block;margin:auto}#tray canvas{width:66px;height:66px;border-radius:7px}#shapeBox{margin:14px auto}#shapeBox label{min-width:180px}#shapeBox [hidden]{display:none!important}#showLab{margin:12px 6px 12px 0}
+#film #tray canvas{width:58px;height:58px}#film #tray button{padding:5px 1px}#film #tray:empty{display:none}#shapeBox label{display:block}#shapeBox select{width:auto}
+#guide3{background:#ecf5f1;margin:12px 0 18px;padding:16px;border:1px solid #bad6c9;border-radius:18px}
+#guide3 [hidden],#guide3[hidden]{display:none!important}
+#steps3,#views3{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#steps3 button,#views3 button{font-size:13px;padding:7px 10px}
+#guide3 button:disabled{opacity:.48;cursor:default}
+#guide3 input,#guide3 video,#guide3 #preview3{display:block;width:100%;height:auto;margin:12px 0}
+#guide3 video{max-height:270px}
+#guide3 #preview3{touch-action:manipulation;cursor:crosshair}
+#twin3{width:100%;height:230px;touch-action:none;background:#102532;border-radius:14px;margin:10px 0}
+#views3 canvas{display:block;width:72px;height:auto}
+#verdict3{padding:12px;background:white;border-radius:10px}
+#guide3 .pair>*{min-width:0}
+@media(max-width:760px){#guide3 .pair{display:block}#guide3 h2{font-size:25px}#guide3 button{margin:3px 0}}

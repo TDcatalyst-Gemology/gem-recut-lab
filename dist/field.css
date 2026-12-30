@@ -1,0 +1,94 @@
+/* Magnification, field lessons and recut estimates */
+#detailSource,#captureTip,#simLegend,#simAdvice,#pairRead,#pairPrompt,#econMethod,#econCaution,#recordMsg,#recordProbe{margin-top:10px}
+#econPanel details{margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+#imgtools details summary,#econPanel summary,#learn summary{color:var(--teal);cursor:pointer;font-weight:650}
+#detailSlide{font-size:.88rem}
+#hdSave,#hd:disabled{color:#005850;background:var(--light)}
+#fieldPair,#fieldTest,#stripeDemo,#stripeReal{display:grid;gap:18px}
+#quizBody h2,.pairLayout h2,#econSubject{overflow-wrap:anywhere}
+#startQuiz{flex-shrink:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.duo canvas{display:block;width:100%;cursor:crosshair}
+#pairPics{color:white;background:#153747}
+.pairPicker{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;min-height:50px}
+.pairPicker select{width:min(84%,178px);color:var(--ink);font-size:.93rem;padding:7px}
+#pairLoupes{border-radius:10px;overflow:hidden;margin:10px 0}
+#pairLoupes canvas{cursor:default}
+.pairOptions{margin:3px 0 12px}
+#pairLegend:not(:empty){margin-bottom:12px}
+#pairStats .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pairStats .stats>div{background:var(--paper);border-radius:10px;padding:10px 14px}
+#quizCard{max-width:720px;margin:auto;padding:clamp(14px,3vw,32px)}
+#quizProgress{width:100%;height:7px;accent-color:var(--teal);margin:12px 0 21px}
+#quizBody h2{margin:4px 0 16px}
+.quizViews{margin:0 auto 20px;text-align:center;max-width:526px;border-radius:12px;overflow:hidden;background:#163749;color:white}
+.quizViews>div{padding-bottom:8px}
+.answers{display:grid;gap:10px}
+.answers button{text-align:left;padding:15px}
+.answers button:disabled{opacity:.75}
+.answers .correct:disabled{opacity:1;background:var(--light);color:#034d4b;border-color:#02756c}
+.answers .miss:disabled{background:#fff4eb;color:#843328;border-color:#c26a48}
+#quizBody>button{margin:16px 10px 0 0}
+#recordPic,#simPic{aspect-ratio:auto;height:auto;display:block;max-height:68dvh;width:auto;max-width:100%;margin:auto;touch-action:manipulation}
+#simPic{max-height:none;width:100%;touch-action:pan-y}
+#recordHow ol{padding-left:21px}
+#recordHow li{margin:10px 0}
+#recordStrip button{flex:1 0 85px}
+#testIntro{margin-top:10px}
+#simStats:empty{margin:0}
+#econPanel{margin-top:18px}
+#econPanel .currency{margin:0;display:flex;align-items:center;gap:10px}
+.currency select{min-width:88px}
+.econRow{display:grid;grid-template-columns:1fr 1.8fr;gap:24px;align-items:center;margin:16px 0;padding:17px;background:#f1f7f7;border-radius:14px}
+#econNet{display:block;color:var(--teal);font:500 clamp(1.7rem,3.5vw,2.5rem)/1.3 Georgia,serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#econNet.negative{color:#9b432e}
+#econData .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+#econData b{overflow-wrap:anywhere}
+#econCases{overflow:auto}
+#econPanel input[aria-invalid=true]{background:#fff3f1;border-color:#a43624}
+#econPanel details p{margin:12px 0}
+#econPanel .chosenStart{background:#eaf7f3}
+#econPanel #money{margin-bottom:12px}
+#costs input::placeholder{color:#5c6f7c;opacity:.86}
+@media(min-width:901px) and (max-width:1230px){header nav#tabs{order:3;width:100%}#tabs button{flex:1}}
+@media(max-width:900px){
+ #tabs{gap:3px;width:100%}
+ #tabs button{padding-inline:4px;flex:1 0 auto}
+ #fieldPair,#fieldTest,#stripeDemo,#stripeReal{gap:12px}
+}
+@media(max-width:620px){
+ .pairOptions{gap:4px}
+ .pairOptions button,#detailModes button{font-size:.83rem;padding:7px}
+ #saveDetail{font-size:.82rem}
+ .pairPicker{gap:6px;padding:7px}
+ .econRow{grid-template-columns:1fr;gap:12px;padding:13px}
+ #econData .stats{gap:9px}
+ #econData b{font-size:.99rem}
+ #econPanel .currency{font-size:.83rem}
+}
+@media(max-width:490px){
+ #tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+ #tabs button{font-size:.85rem;padding:7px 3px;min-height:36px}
+ #tabs button:last-child{grid-column:span 2}
+ #tabs button:not(.on){background:#f5f8f8}
+}
+@media(max-width:355px){#econData .stats{grid-template-columns:1fr 1fr}}
+.modelHelp{margin-top:14px;font-size:.91rem}
+#proofOpen{margin-top:9px;padding:6px 10px;border:1px solid #c4dad6;color:var(--teal);font-size:.86rem;background:#fff;min-height:36px}
+#proofOpen span{display:inline-block;margin:0 5px;padding:1px 7px;border-radius:7px;background:#f5eee0;font-size:.81rem;color:#80520f}
+#proofOpen.hasEvidence span{color:var(--teal);background:var(--light)}
+.proofTag{margin:16px 0 8px;overflow-wrap:anywhere}
+.proofCard{background:#eaf4f3;border:1px solid #c9ded9;padding:15px;border-radius:14px;overflow-wrap:anywhere}
+.proofCard b{font-size:1.17rem;color:#095750}
+.proofCard p{margin-top:6px}
+.proofPart{border-block-start:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.proofPart summary{font-weight:650;color:var(--teal);cursor:pointer}
+.proofPart label:has(input[type=checkbox]){display:flex;align-items:center;gap:7px}
+.proofPart input[type=checkbox]{flex-shrink:0}
+#proofStage{background:#102837;overflow:hidden;border-radius:14px;margin:10px 0}
+#proofStage canvas{width:100%;display:block}
+#proofPic{cursor:crosshair}
+#proofZoom{border-top:2px solid white}
+.proofActions{margin-top:20px}
+.proofRefs{margin-top:12px}
+#content .proofRefs a{font-size:inherit}

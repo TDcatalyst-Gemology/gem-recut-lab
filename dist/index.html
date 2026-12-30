@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f7">
+<title>Gem Recut Lab · Stone workspace</title>
+<link rel="stylesheet" href="bench.css?v=19">
+<link rel="stylesheet" href="facets.css?v=19">
+<link rel="stylesheet" href="motion.css?v=19">
+<link rel="stylesheet" href="field.css?v=19">
+<link rel=stylesheet href="workspace.css?v=19">
+<link rel=stylesheet href="ideal.css?v=19">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 40 40"><path d="M3 13 12 4H28L37 13 20 36Z M3 13H37M12 4 13 13 20 36 27 13 28 4M13 13 20 4 27 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4V20M4 12H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class=wordmark><svg><use href="#mark"/></svg>Gem Recut</div>
+<nav id=tabs aria-label="Workspace"><button data-view=inspect>Inspect</button><button data-view=profiles>Measure</button><button data-view=model>3D lab</button><button data-view=cut>Recut</button><button data-view=book>Notebook</button></nav>
+<div class=tools><button id=openManual aria-haspopup=dialog>Playbook</button><button class=primary id=newStone><svg><use href="#plus"/></svg>Add stone</button></div>
+</div></header>
+<main class=wrap>
+<noscript>Enable JavaScript to examine a photo and run the ray tracer.</noscript>
+<div class="bar headline">
+<div class=stoneHeading><div class=stoneName><div id=source class=tag>Opening study</div><h1 id=name>Aquamarine</h1></div>
+<button id=trayToggle aria-expanded=false aria-controls=collectionCard hidden><svg width=17 height=17 viewBox="0 0 18 18" aria-hidden=true><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span id=trayCount></span></button>
+<div id=subtitle></div></div>
+<div class=tools><button id=detailsBtn>Stone details</button><button id=proofOpen>Identity &amp; treatments <span id=proofStatus>Unverified</span></button></div></div>
+<article class="plate pad" id=collectionCard hidden><div class=bar><h2 id=collectionLabel>Stone tray</h2><span class=small id=trayHint></span></div><div id=tray class=ribbon></div></article>
+<div class=toolrow id=inspectRow><div id=inspectTabs class=subtabs role=group aria-label="Inspection tools">
+<button data-sub=image data-view=inspect>Image</button><button data-view=ideal data-sub=ideal>Ideal cut</button><button data-sub=pair id=compareOpen>Compare</button><button data-sub=motion id=movOpen>Track</button><button data-sub=test id=openLab aria-label="Window test">Window<span class=wideWord> test</span></button></div>
+<button class=link data-guide=inspect>Read the image</button></div>
+<div class=toolrow id=measureRow hidden><div id=measureTabs class=subtabs role=group aria-label="Measurement methods">
+<button data-view=profiles>Profiles</button><button data-view=sweep>3D scan</button><button data-view=facets>Facet angle</button></div>
+<button class=link data-guide=measure>How to measure</button></div>
+<aside id=coach><span id=nextTip></span><button id=buttonGuide aria-haspopup=dialog>Button guide</button></aside>
+<section id=inspect class=screen>
+<div id=continuePhone hidden></div>
+<div class=grid>
+<article class="plate viewer">
+<div class="bar pad"><b id=viewLabel>Face-up view</b><div class=switch id=layers><button data-layer="plain">Original</button><button data-layer="flags" class=on>Highlights</button><button data-layer="predict">Model</button></div></div>
+<div id=layerNote hidden></div><div class="stage" id=stage>
+<canvas id=actual width=900 height=680 aria-label="Stone with selectable areas for inspection"></canvas>
+<div class=stamp id=stamp>Preparing image</div>
+<button class=floating id=hold title="Hold to hide overlays">Hold for raw photo</button>
+</div>
+<div class="bar pad legend" id=legend></div>
+<div id=inlineFocus hidden></div>
+<details class="pad compactTools" id=imgtools hidden><summary>Photo tools <span class=small id=photoQuality></span></summary>
+ <div class=bar><div class=switch id=detailModes><button data-tone=raw>Original</button><button data-tone=clear class=on>Clear</button><button data-tone=split>Split</button></div><button id=boundary class=link>Refine outline</button></div>
+ <label hidden id=detailSlide>Original on left · Clear on right<input type=range id=comparePic min=1 max=99 value=50></label>
+ <div class=small id=detailSource></div>
+<div class=exportTools>
+<div class=actions><button id=pinMode>Pin an area</button><button id=align>Flip model 180°</button><button id=exportImage>Save this view</button><button id=exportClean>Save original crop</button><button id=saveDetail>Save clear PNG</button></div>
+<p class=small>Clear smooths the enlarged view and can blend aligned frames. Inspection uses the original crop. Use Notebook to keep the whole study.</p></div>
+</details>
+<details id=frameBox hidden class="pad compactTools"><summary>Frame shortlist <span class=small id=timing></span></summary><div class=ribbon id=filmstrip></div><div id=frameStats></div><div id=priority class="actions"><label>Jump to<select id=jumpFrame><option value="">Choose a frame</option><option value=rank>Best balance</option><option value=focus>Highest focus</option><option value=V>Largest view</option></select></label></div></details>
+</article><div class=stack>
+<article class="plate pad" id=firstLook>
+ <button class=resumeCard id=resumeCard hidden><span id=resumeImg></span><span><span class=tag>Continue studying</span><b id=resumeTitle></b><small id=resumeMeta></small></span><span aria-hidden=true>›</span></button>
+ <div class=tag id=practiceTag>Practice</div><h2>Follow the light</h2>
+ <p>Compare this example with a different cut of the same shape and material. Tap a spot and see where light travels as the stone tilts.</p>
+ <button class=primary id=tryLight>Watch the ideal cut</button>
+ <button id=tryGarnet hidden>Compare with garnet</button>
+ <hr><b>Study your own stone</b><p>Choose <b>Add stone</b> for a photo or clip. You can also reopen an exported study.</p>
+ <div class=actions><button id=topImport>Open scanbook</button><button data-guide=start class=link>First scan guide</button></div></article>
+<article class="plate pad" id=firstRead hidden>
+ <div class=bar><h2>First look</h2><span id=firstQuality></span></div>
+ <dl>
+  <div><dt>Recorded color</dt><dd><i id=firstSwatch></i><span id=firstColor></span></dd><small id=firstTone></small></div>
+  <div><dt>Cut check</dt><dd id=firstCut></dd></div>
+  <div><dt>Natural or lab?</dt><dd id=firstOrigin></dd></div>
+  <div><dt>Treatment</dt><dd id=firstTreatment></dd></div>
+ </dl>
+ <p id=firstNext></p>
+ <details id=firstLimits><summary>What needs verification?</summary>
+  <p id=firstProof></p><p><b>Ask about</b> <span id=firstCheck></span>.</p>
+  <p>Color describes the average recorded crop under this lighting. The cut check flags visible patches. It cannot grade the stone. Add seller claims and report findings under Identity &amp; treatments. <a href="https://www.gia.edu/analysis-grading-sample-report-colored-stone" target="_blank" rel="noopener">See a GIA report</a>.</p>
+ </details>
+</article>
+<article class="plate pad" id=inspectFindings>
+<div class="bar"><h2>Where to look</h2><button id=how class=link>Read marks</button></div>
+<p id=assessment></p>
+<div id=spots></div>
+<div class="call" id=issue></div><div id=correspond></div><div class=actions id=areaTools></div>
+<div class=actions><button id=action class=primary>Trace this area</button><button id=idealHere data-view=ideal>Photo vs ideal</button></div></article>
+<details class="plate pad" id=quality><summary id=qualityTitle>Image check</summary><div id=qualityBody></div><p id=captureTip class=small></p></details>
+</div></div>
+</section>
+<section id=ideal class=screen hidden>
+ <article class="plate pad" id=idealBlocked hidden><div id=opalStudy hidden></div><div id=otherStudy><h2>Use the recorded views</h2><p>This reference models a transparent, faceted, single-piece stone. It cannot reproduce play-of-color, opaque material or an assembled gem. Compare the real views to study the pattern.</p></div><button id=idealViews class=primary>Compare views</button></article>
+ <div class=grid id=idealGrid>
+  <article class="plate viewer">
+   <div class="bar pad"><b id=pairTitle>Light in motion</b>
+    <div class=switch id=idealModes role=group aria-label="Reference comparison"><button id=idealPhoto data-pair=photo>Photo + ideal</button><button data-pair=models>Models</button><button data-pair=exits>Exit maps</button></div>
+   </div>
+   <div id=idealStage>
+    <div class=idealWaiting id=idealWaiting><div><b id=idealWaitText>Matching the outline…</b><progress id=idealProgress max=1></progress></div></div>
+    <div class="twinRow rayNames">
+     <div><strong id=leftName>Starting model</strong><small id=leftPose></small></div>
+     <div><strong id=rightName>Ideal model</strong><select id=rayPartner aria-label="Compare with the ideal cut or another stone" hidden></select><small id=rightPose></small></div>
+    </div>
+    <div class=twinRow>
+     <canvas id=leftGem width=720 height=540 aria-label="Selected stone. Tap to inspect a spot."></canvas>
+     <canvas id=rightGem width=720 height=540 aria-label="Simulated reference. Tap to inspect a spot."></canvas>
+    </div>
+    <div class="twinRow twinPaths">
+     <div><small id=leftRayLabel>Starting model</small><canvas id=leftRay width=720 height=396 aria-label="Light path through starting geometry"></canvas><b id=leftResult></b></div>
+     <div><small id=rightRayLabel>Reference model</small><canvas id=rightRay width=720 height=396 aria-label="Light path through comparison geometry"></canvas><b id=rightResult></b></div>
+    </div>
+   </div>
+   <div class="pad twinPanel">
+    <div class=bar><button class=primary id=idealPlay disabled>Play</button>
+     <input id=idealScrub min=-12 max=12 step=1 value=0 disabled type=range aria-label="Tilt the modeled cuts" aria-describedby="tiltCounts">
+     <button id=idealZero disabled>Face up</button></div>
+    <p id=playBehavior class=small></p>
+    <div id=spotBand hidden>
+     <div class="bar spotHead"><button class=link id=anotherRay>Another ray</button><button class=link id=rayReplay aria-pressed=false>Follow light</button><button class=link id=findContrast>Show a difference</button></div>
+     <div id=tiltTrace>
+      <div class=tiltNames><span id=firstStrip>Start</span><span id=nextStrip>Ideal</span></div>
+      <div class=tiltPlot id=tiltPlot aria-hidden=true><div id=startTilt></div><div id=bestTilt></div><i id=angleMark></i></div>
+      <div class=tiltAxis><span>−12°</span><span>Face up</span><span>+12°</span></div>
+     </div>
+     <p class=small id=tiltCounts></p>
+    </div>
+    <div class="legend" id=idealLegend hidden></div>
+    <p id=idealHint class=small></p>
+    <div id=photoSteps class=bar hidden><button class=link id=idealNext hidden>Next recorded view</button><button id=photoPin class=link>Pin on photo</button></div>
+    <div class=bar><button class=link id=idealReset>Reset spot</button><button class=link id=idealLight>Change light</button><button class=link id=idealSave>Save image</button></div>
+   </div>
+  </article>
+  <div class=stack>
+   <article class="plate pad" id=pathsCard hidden>
+    <div class=tag>Two stones · simulated</div>
+    <h2>Why the light turns</h2>
+    <p id=pairLesson></p>
+    <div id=angleFacts></div>
+    <p class=small>Trace from your eye to the first inside facet. Above the critical angle the ray reflects inside. Below it, some light crosses the surface. Angles are measured from the facet normal.</p>
+    <details><summary>What the models assume</summary>
+     <p id=pairScope></p>
+     <p>The dots mark the same relative position. The shapes, cuts and material indices can all affect the result. One path cannot tell you which stone is better cut.</p>
+     <p>The model assumes air around the stone and follows the transmitted branch wherever possible. Follow light plays a resolved path in reverse, toward your eye. Replay speed is illustrative.</p>
+    </details>
+    <button id=restoreIdeal>Compare with ideal cut</button>
+   </article>
+   <article class="plate pad" id=idealCard>
+    <div class=tag id=idealTag>Same face-up size</div>
+    <h2 id=idealTitle>Finding a reference</h2>
+    <section id=cutDelta hidden>
+     <div class=tag>What changes in the model</div>
+     <div id=cutProfile></div>
+     <p id=cutChange></p><p class=small id=cutImpact></p>
+    </section>
+    <p id=idealLock></p>
+    <div class=call id=idealCaution></div>
+    <div id=idealFindings hidden>
+     <h3>Simulated light paths</h3><p id=idealAdvice></p>
+     <div id=idealMetrics></div>
+     <p class=small id=idealScope></p>
+     <details id=idealGeometry><summary>Dimensions and fit</summary><div id=idealParams></div><p id=idealFit></p></details>
+     <details><summary>How was this chosen?</summary><p id=idealRules></p>
+      <p>The studio follows light through flat facets by refraction and internal reflection. Color, lighting and hidden faces are simulated. Small changes in geometry can change the result. These percentages count modeled paths. They cannot grade a stone.</p>
+     </details>
+     <div class=actions><button id=idealRecut data-view=cut>Check recut options</button><button class=link data-guide=ideal>How to compare</button></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+<section id=learn class=screen hidden>
+<div id=fieldPair>
+ <div class="grid pairLayout">
+  <article class="plate viewer">
+   <div class="bar pad"><b id=pairMode>Side by side</b><div class=switch id=pairLayers><button data-layer=color>Clear</button><button data-layer=raw>Original</button><button data-layer=tone>Tone</button><button data-layer=flags>Marks</button></div></div>
+   <div class="duo" id=pairPics></div>
+   <div class=pad>
+    <div id=pairLegend class=legend></div>
+    <div class="bar pairOptions"><button id=pairRotate>Turn B 90°</button><button id=pairZoom>Zoom in</button><button id=pairClear class=link>Reset views</button></div>
+    <p class=small id=pairTouch>Tap a spot in either image. Compare the same relative position with the two magnifiers.</p>
+    <div class=duo id=pairLoupes></div>
+    <p id=pairRead class=small role=status></p>
+   </div>
+  </article>
+  <article class="plate pad">
+   <div class=tag id=pairType>Observation</div><h2 id=pairTask></h2><p id=pairPrompt></p>
+   <div id=pairStats></div><p class=call id=pairLimit></p>
+<div class=actions><button id=pairInspect class=primary>Inspect A</button><button id=pairMotion>Track A</button></div>
+</article></div>
+</div>
+<div id=fieldQuiz hidden>
+ <article class="plate pad" id=quizCard>
+  <div class=bar><div class=tag id=quizCount></div><button class=link id=quizReview>Back to compare</button></div>
+  <progress id=quizProgress></progress>
+  <div id=quizBody aria-live=polite></div>
+ </article>
+</div>
+<div id=fieldTest hidden>
+ <article class="plate pad">
+  <div class=bar><h2>Can you see through it?</h2><div class=switch id=testModes><button data-test=demo>Simulator</button><button data-test=record>My stone</button></div></div>
+  <p id=testIntro></p>
+<details id=recordVisual><summary>Record a line test by eye</summary>
+<p>Keep a loose transparent gem face up. Slide a dark line underneath, then repeat on a slight tilt. Move the lamp as a separate check.</p>
+<div id=visualChecks></div><p class=call id=obsMsg></p><p class=small>Save the stone in Notebook to keep this observation.</p></details>
+ </article>
+ <div id=stripeDemo>
+  <div class=grid>
+   <article class="plate viewer">
+    <div class="bar pad"><b id=simName></b><div class=switch id=simLayers><button data-layer=line>Line</button><button data-layer=motion>Response</button><button data-layer=exit>Bottom exits</button></div></div>
+    <div class=stage><canvas id=simPic width=400 height=290 aria-label="Drag a dark line behind the simulated stone"></canvas><span class=stamp id=simStamp>Illustration</span></div>
+    <div class=pad>
+     <div id=lineControls><label>Move the dark line<input type=range id=paperAt min=-100 max=100 step=1 value=0></label>
+     <div class=actions><button id=stripePlay>Move line</button><button class=link id=stripeCenter>Center line</button></div></div>
+     <div id=simLegend class=small></div>
+     <div class=stats id=simStats></div>
+    </div>
+   </article>
+   <article class="plate pad">
+    <div class=tag>Try it</div><h2>Change one angle</h2>
+    <p>Move the stripe. Then increase the pavilion depth and pass the stripe under the same part again. Does the pattern break up or disappear?</p>
+    <label>Model slope <output id=simAngleVal></output><input id=simAngle type=range min=25 max=53 step=.5 value=35></label>
+    <label>Viewing tilt <output id=simTiltVal></output><input id=simTilt type=range min=-20 max=20 step=1 value=0></label>
+    <div class=actions><button id=simShallow>35°</button><button id=simDeep>43°</button><button id=simReset>Current model</button></div>
+    <p class=call id=simAdvice></p>
+    <button class=primary id=testStart>Test my stone</button>
+   </article>
+  </div>
+  <details class="plate pad"><summary>How this model works</summary>
+   <p>Parallel rays are traced from the eye through an idealized stone. Each ray refracts at entry and may reflect inside. The lab checks whether the outgoing ray reaches a finite strip on a plane below the gem. A bottom exit can travel sideways or miss the strip entirely. A rim exit can also reach it.</p>
+   <p>Response compares a wide dark band against white paper. Line slides a narrower stripe. Bottom exits marks every ray leaving a pavilion facet. The simulated plane is 0.11 stone widths below the tip. Light and color are illustrative. The slope control sets the model’s depth relative to its short width. Individual facet angles can differ.</p>
+  </details>
+ </div>
+ <div id=stripeReal hidden>
+  <div class=grid>
+   <article class="plate viewer">
+    <div class="bar pad"><b id=recordLabel>Recording setup</b><button class=primary id=pickStripe>Choose video or photos</button></div>
+    <input hidden type=file id=stripeFiles accept="image/*,video/*" multiple>
+    <div class=stage><canvas id=recordPic width=760 height=564 aria-label="Background test setup and outline editor"></canvas></div>
+    <div class=pad>
+     <div id=recordLegend class=legend></div><div id=recordMsg role=status></div>
+     <div id=recordEdit hidden><div class=actions id=edgeActions></div><div id=recordStrip class=ribbon></div>
+     <div id=recordSwitch class=switch><button data-see=mask>Response</button><button data-see=clean>Original</button><button data-see=guide>Guides</button></div>
+     <p id=recordProbe></p></div>
+    </div>
+   </article>
+   <div class=stack>
+    <article class="plate pad" id=testResult hidden><div class=tag>Recorded evidence</div><h2 id=resultTitle></h2>
+     <div id=resultSummary></div><div class=actions><button id=toNotes>Add result to notes</button><button id=saveTest>Save response map</button></div></article>
+    <article class="plate pad" id=recordHow>
+     <h2>Film a controlled change</h2>
+     <ol><li>Rest a loose, transparent stone face-up on a clear, steady support, just above white paper. Prop the phone directly overhead. Keep the stone still and about a third of the frame width.</li>
+     <li>Use soft light. Lock focus and exposure. Leave fixed white borders on both sides, under the mint circles.</li>
+     <li>Slide matte black paper underneath, covering the stone and both gold circles. Return to white. Repeat once. Hold each state for about a second.</li></ol>
+     <p class=call>White, black, white, black, white. Use one video or three or five alternating stills in order, starting and ending on white.</p>
+     <p class=small>A normal rotating clip or a mounted stone cannot isolate the background change. Keep metal, fingers and reflections away from the sample circles.</p>
+    </article>
+   </div>
+  </div>
+  <details class="plate pad"><summary>What counts as a response?</summary>
+   <p>The lab picks steady background states and uses the side patches to correct small brightness shifts. A pixel must darken in every black phase and recover on white. The change must exceed 18 camera brightness levels, local drift and 16% of the paper change. A neighborhood check removes isolated specks.</p>
+   <p>Glare, very dark pixels, unstable areas and an inner margin along the outline are excluded. These are experiment settings. Light bouncing off nearby paper, reflections and shadows can also change a stone’s brightness. Confirm with a moving thin line and repeat from directly above.</p>
+  </details>
+ </div>
+</div>
+<details id=pairEvidence class="plate pad fieldMethods"><summary>Reading the evidence</summary>
+<p>Labels identify the collection entry. Images cannot verify identity, origin, treatments, actual dimensions or value. The two views are scaled to fit. A color difference can come from lighting, camera settings or angle. The magnifiers show relative position, which may correspond to different facets.</p>
+<p>For background on cut and contrast, read GIA’s <a href="https://www.gia.edu/doc/Value-Factors-Design-Cut-Quality-Colored-Gemstones-Gem-Market-News-GIA.pdf" target=_blank rel="noopener noreferrer">colored-stone cut study</a>. For a stone with play-of-color, see <a href="https://www.gia.edu/opal-quality-factor" target=_blank rel="noopener noreferrer">opal quality factors</a>.</p>
+</details>
+</section>
+<section id=motion class=screen hidden>
+<article class="plate pad"><div class=bar><div><div class=tag id=movCase>Motion study</div><h2>Follow an area</h2></div></div>
+<div id=movMsg role=status>Aligning the stone…</div></article>
+<div class=grid id=movPanels hidden>
+<div class=stack>
+<article class="plate viewer">
+<div class="bar pad"><b id=movTime>Recorded view</b><div class=switch id=movLayers><button data-track=photo>Photo</button><button data-track=mark>Area</button><button data-track=repeat>Repeat map</button></div></div>
+<div class=stage><canvas id=movPic aria-label="Aligned gem. Tap an area to follow it through the video."></canvas><div class=stamp id=movStamp></div></div>
+<div class=pad><div id=movLegend class=legend></div>
+<div class="bar movRow"><button id=movPlay class=primary>Play</button><input type=range id=movSeek min=0 step=1 value=0 aria-label="Select video moment"><button class=link id=movFlip>Flip view</button></div>
+<div id=movTimeline></div>
+<p class=small id=movPoint></p>
+<div class=actions><button id=movUse>Inspect this view</button><button id=movMatch>Compare ideal</button><button id=movReset>Original area</button><button id=movExport>Save image only</button></div>
+<div id=movPortable><button id=movSave class=primary>Save replay PNG</button><p class=small>Includes the original crops shown here and your selection. Reopen the file with Open scanbook. Saving to Photos or editing the picture can remove replay data.</p></div>
+</div></article></div>
+<div class=stack>
+<article class="plate pad">
+<div class=bar><h2>Does it stay?</h2><div id=movKinds class=switch><button data-kind=1>Pale</button><button data-kind=2>Dark</button></div></div>
+<div id=movFinding></div><div id=movBars></div><p class=small>Bars show the fraction of the tracked area matching this color test. A line marks the 40% screening threshold. Tap any row to see the frame.</p>
+<div id=movSplit></div>
+<p id=movDrift></p><details id=movRobust><summary>Test alignment and thresholds</summary><div id=movSense></div></details>
+<div id=movNext class=call></div><div class=actions><button id=movTest>Window test</button><button id=movRecut>Explore recuts</button></div>
+</article>
+</div></div>
+<details class="plate pad"><summary>How tracking works</summary>
+<p>The scanner aligns the outer edge across sharp frames. It adjusts position, rotation and scale to reduce differences between silhouettes. Each position is compared to the median color and brightness in that frame. The pale test looks for reduced color saturation or brighter and less saturated pixels. The dark test looks for lower brightness. Clipped highlights are excluded.</p>
+<p>The repeat map marks positions which meet the test in at least 67% of readable comparison views, with at least three usable observations. The reference frame defines the region and is excluded from counts and averages. The bars instead summarize the selected area. Nearby video moments are correlated. A similar color pattern can be caused by changing light, obstruction or color zoning. Tracking a location cannot identify the same physical facet with certainty. Use Flip view if the two ends switch places.</p>
+</details>
+</section>
+<section id=profiles class=screen hidden>
+<article class="plate pad"><div class=bar><h2>Estimate pavilion depth</h2><span class=tag id=profileStatus></span></div>
+<p id=profileIntro></p><div id=checks></div><p class=call id=agree role=status></p>
+<div class=actions><button id=calibrate>Set scale</button><button id=reviewModel class=primary>View in 3D</button></div></article>
+<div class=columns id=methodCompare>
+<article><b>Profiles</b><p>Estimate depth from two side views with the rim and tip visible.</p></article>
+<article><b>3D scan</b><p>Fit a scaled shape from several views on the printed card.</p></article>
+<article><b>Facet angle</b><p>Measure one slope by matching three corners across card photos.</p></article>
+</div></section>
+<section id=sweep class=screen hidden>
+<article class="plate pad">
+<div class=bar><div><div class=tag id=scanCase>Shape from silhouettes</div><h1>Reconstruct the stone</h1></div>
+<div class=tools><a href="Facet-Card.pdf" target=_blank rel=noopener>Print card</a><button id=scanLoad class=primary>Add sweep</button><button id=scanPair>Use facet views</button><button id=scanExample>Example</button></div></div>
+<p id=scanIntro></p>
+<details id=scanGuide><summary>How to film a sweep</summary>
+<div class=columns><div><h3>Set up</h3>Print at actual size. Place a loose stone in the middle, table flat on the card, tip up. Use soft light and a contrasting edge. Leave the stone still.</div>
+<div><h3>Move in an arc</h3>Keep the phone upright and all nine dots in view, extra dot at upper left. Move from left to right and toward the front, 25–50° off vertical. Pause at each angle. Use a short clip or two to six photos.</div>
+<div><h3>Check the fit</h3>The mint line should follow the outer rim and every visible edge. Exclude shadows and reflections. If the tip stays inside the outline, mark the same tip on two views taken far apart.</div></div></details>
+<div id=scanStatus role=status></div>
+</article>
+<div id=scanWork hidden>
+<div class=grid>
+<article class="plate viewer">
+<div class="bar pad"><b>Camera views</b><span id=vCount class=small></span></div>
+<div class=stage><canvas id=viewScan aria-label="Outline and tip editor"></canvas><div class=stamp id=scanStamp></div></div>
+<div id=scanStrip class="ribbon pad"></div>
+<div class=pad><div class=actions id=editScan></div><p class=small id=scanHint></p></div>
+</article>
+<div class=stack><article class="plate viewer">
+<div class="bar pad"><b>3D reconstruction</b><div class=switch id=solidModes><button data-solid="hull">Envelope</button><button data-solid="model">Fitted model</button></div></div>
+<div class=stage><canvas id=solidScan aria-label="Drag to rotate reconstruction"></canvas><div class=stamp id=solidStamp></div></div>
+<div class=pad><div id=solidNote></div><div class=actions><button id=resetScan>Reset view</button><button id=objScan>Export OBJ</button></div></div>
+</article></div></div>
+<article class="plate pad"><div class=bar><h2>What the views constrain</h2></div>
+<div id=fitScan></div><div id=scanActions class=actions></div></article>
+<details class="plate pad"><summary>Assumptions and accuracy</summary><p>Each camera is estimated from the nine dot centers on the printed card. The envelope intersects convex outline cones above the paper. It contains space hidden from every camera and can overestimate the height. Missing an edge or including a shadow can bias it in either direction.</p><p>The fitted model compares projected outlines across all views using three cut families and the selected shape. Its depth test varies each layout in steps of 4% of width, with a fixed girdle and table span. Near fits are within 0.8% of the envelope width in the fit score. The displayed range also allows for half a step and tip placement. This is a sensitivity check. Other cuts may fit, and the true one can lie outside that range.</p><p>A movement of the stone, a warped card, crop or lens distortion can affect every estimate. A printed 20 mm bar must measure 20 mm for the scale to apply. Measurements have not been validated against a physical stone. Use a jeweler’s measurements before planning any cutting.</p></details>
+</div>
+<input id=scanFiles type=file multiple accept="image/*,video/*" hidden>
+</section>
+<section id=facets class=screen hidden>
+<article class="plate pad introF">
+<div class=bar><div><div class=tag id=caseF>Calibrated views</div><h1>Measure a pavilion facet</h1></div>
+<div class=tools><a href="Facet-Card.pdf" target="_blank" rel="noopener">Print reference card</a><button id=practiceF>Try example</button><button id=addF class=primary>Use my photos</button></div></div>
+<p id=introF></p>
+<details id=howF><summary>How to take the pictures</summary>
+<div class=columns>
+<div><svg class=sketch viewBox="0 0 230 120"><path d="M25 95H205" stroke="#9cb6c5" stroke-width="2"/><path d="M63 80 115 31 167 80 144 94H86Z" fill="#63caca"/><path d="M63 80 115 31 93 80Z" fill="#1b6786"/><path d="M63 80H167M115 31 93 80 86 94M115 31 142 80 144 94" fill="none" stroke="#fff"/><path d="M86 94H144" stroke="#ffcc7c" stroke-width="4"/><g fill="#fff" font-size="11" text-anchor="middle"><text x="115" y="21">Tip up</text><text x="115" y="112">Table flat</text></g></svg><h3>Print and position</h3>Print at actual size. Place the flat top of the loose stone on the paper between the dots. Keep it still. Use Inspect for jewelry.</div>
+<div><svg class=sketch viewBox="0 0 230 120"><g stroke="#b5e9ed" stroke-width="1.5" stroke-dasharray="3 3"><path d="M115 95V17M69 24 115 95 161 24"/></g><path d="M88 92 115 68 142 92 128 100H102Z" fill="#40c9bb"/><path d="M44 33 82 11M148 11 186 33" stroke="#fff" stroke-width="9" stroke-linecap="round"/><text fill="#fece7f" x="115" y="52" text-anchor="middle" font-size="11">30°</text><path d="M22 100H208" stroke="#abc7d6" /></svg><h3>Move the phone</h3>Fill the frame with all nine dots. Keep the extra dot upper left. Aim down from about 30° left, then 30° right. Use one lens, no crop and soft light.</div>
+<div><svg class=sketch viewBox="0 0 230 120"><path d="M35 57 58 22H172L195 57 168 97H62Z" stroke="#64aaba" fill="#183f55"/><path d="M35 57 115 52 58 22M172 22 115 52 195 57" fill="none" stroke="#a2d8e0"/><path d="M62 97 115 52 168 97Z" fill="#157f79" stroke="#84ebd4"/><g fill="#ffcf7d" stroke="#fff"><circle cx="62" cy="97" r="5"/><circle cx="168" cy="97" r="5"/><circle cx="115" cy="52" r="5"/></g><g fill="#fff" font-size="13"><text x="44" y="106">A</text><text x="177" y="106">B</text><text x="110" y="40">C</text></g></svg><h3>Match three corners</h3>Pick an exposed face. Match three widely separated edge intersections on that face in the same order. Avoid reflections and hidden edges.</div>
+</div></details>
+</article>
+<div class=grid>
+<article class="plate viewer">
+<div class="bar pad"><b>Match corners</b><div class=switch id=pickF></div></div>
+<div id=messageF role=status></div>
+<div class=stage><canvas id=paneF aria-label="Magnified view for marking a facet. Drag to refine a corner."></canvas><div class=stamp id=stampF></div><canvas id=lensF width=200 height=200 hidden></canvas></div>
+<div class="bar pad" id=actionsF></div>
+<div class="pad small" id=captionF></div><div class=pad id=toolsF></div>
+</article>
+<div class=stack>
+<article class="plate pad"><div class=bar><h2>Facet check</h2><button class=link id=materialF>Material</button></div>
+<div id=fitF aria-live=polite></div><div id=recordF class=actions></div></article>
+<article class="plate pad" id=pieceF hidden><div class=bar><h2>3D patches</h2><button id=resetPoseF class=link>Reset view</button></div>
+<canvas id=patchF aria-label="Drag to rotate measured surfaces"></canvas>
+<p class=small id=explainF></p><div id=logF></div><div class=actions><button id=exportF>Export OBJ</button><button id=csvF>Angle table</button><button id=saveF class=primary>Save stone</button></div></article>
+</div></div>
+<article class="plate pad" id=reviewF hidden><div class=bar><h2>Check the matches</h2><button id=thirdF>Add third view</button></div>
+<div id=thumbsF></div><p class=small>Compare the same letter across all images. A third view can reveal mismatches that align by chance. Add it before keeping your first facet.</p></article>
+<details class="plate pad"><summary>What the angle means and where it can go wrong</summary>
+<p>The lab fits a separate camera to each view using the nine dot centers, assuming square pixels, a centered lens and no distortion. It triangulates three surface points to find the facet plane. The slope is relative to the paper. It represents the angle to the table only when the stone rests flat.</p>
+<p>The band covers the middle 90% of repeated fits with small shifts of the camera center, dot positions and corner taps. Use it to check sensitivity. A moving stone, lens distortion, an uneven table or a consistently misidentified reflection can bias every trial. A good fit cannot prove you chose the right surface. Physical accuracy has yet to be validated.</p>
+<p>For a ray entering perpendicular to the table and hitting this facet first, the incidence angle equals its slope. A ray above the critical angle reflects internally at that hit in air. The next facet may still let it escape. A single hit cannot establish the quality of a cut.</p>
+<p>OBJ units follow the printed target. Uniform print scaling changes the dimensions. The patches contain only the triangles you marked and may have gaps or overlap. The full 3D lab continues to use a separate template.</p></details>
+</section>
+<section id=model class=screen hidden>
+<div class=grid>
+<div class=stack>
+<article class="plate viewer">
+<div class="bar pad"><b>Optical model</b><div class=switch id=modes><button data-mode=gem class=on>Studio</button><button data-mode=map>Exit map</button><button data-mode=wire>Facets</button></div></div>
+<div class="stage modelstage"><canvas id=render aria-label="Drag to rotate and tap to trace a ray"></canvas><div class=stamp id=mstamp></div><div class=orient id=orient></div></div>
+<div class="bar pad"><div class="switch" id=poses><button data-pose=face>Face</button><button data-pose=side>Side</button><button data-pose=base>Base</button><button id=spin>Rock stone</button></div><button id=hd>Render HD</button><button id=hdSave hidden>Save HD PNG</button><button id=obj>Save 3D file</button></div>
+<div class=pad><div class=bar><b>Under the gem</b><div class=switch id=surfaces><button data-back=0 class=on>Dark</button><button data-back=1>White</button><button data-back=2>Stripe</button></div></div><label>Move studio light <input id=light type=range min=-180 max=180 value=27></label><div class=small>Drag the model to rotate. Tap a facet to follow one ideal ray. Try White then Stripe and watch the center as you rock the model. Stop for a full render.</div><div id=mapStats></div><details class=modelHelp><summary>What is simulated?</summary><p>The outline, selected refractive index and design set the ray paths. The studio estimates reflection at entry and transmission at exit using <a href="https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission" target="_blank" rel="noopener">Fresnel equations</a>. It follows the transmitted path at a partial split. A finite white card can reflect light from below. The face color supplies a tint. The internal facets, lighting, absorption and studio brightness are illustrative.</p></details></div>
+</article>
+<article class="plate pad" id=rayPanel>
+<div class=bar><h2>One light path</h2><button id=stepRay>Next hit</button></div>
+<canvas id=pathPlot aria-label="Projected ray inside a transparent side elevation"></canvas>
+<div id=rayStory></div><button class=link data-guide=light>How to read a ray</button><div class=small>Paths run from your eye into the gem. Light can follow the same route in reverse. The side view projects the path onto one plane.</div>
+</article>
+</div>
+<div class=stack>
+<article class="plate pad"><div class=bar><h2>Design</h2><button class=link id=reset>Reset model</button></div>
+<div id=assumptions class=call></div>
+<div id=controls></div>
+<div class=actions><button class=primary data-view=cut>Explore recuts</button><button id=onPhoto>Map onto stone</button></div>
+</article>
+<details class="plate pad"><summary>Design exercises</summary><div id=lessons></div><p id=lesson></p></details>
+</div></div>
+<details class="plate pad"><summary>How the optical model works</summary>
+<p>The model builds a faceted solid from the outline, crown, table, rim and pavilion. A single tier meets at one point. Split facets add staggered tiers. Steps use parallel tiers with a short bottom ridge for longer outlines. A heart keeps its notch. These templates do not infer the actual facet network.</p>
+<p>One ray per sample follows Snell’s law and total internal reflection through a uniform medium in air. Below the critical angle the map follows the transmitted branch. It ignores partial reflection, polarization, inclusions, dispersion and double refraction. Studio color and lights are illustrative. The body color is estimated from the image or selected material.</p>
+<p>Exit maps count paths leaving each surface. The recut comparison additionally checks whether a top exit points into the upper hemisphere. Neither measure is brightness, grading or a percentage of real light recovered. Numerical ties at edges and paths still inside at the bounce limit count as unresolved.</p></details>
+</section>
+<section id=cut class=screen hidden>
+<article class="plate pad"><div class=bar><h2>Keep or recut?</h2><div class=tools><button class=link data-guide=recut>Read the result</button><button id=runCut class=primary>Compare designs</button></div></div><div id=cutInfo></div>
+<progress hidden id=progress max=1></progress><div class=small id=cutStatus role=status></div></article>
+<div id=results hidden>
+<div id=scenarios></div>
+<article class="plate viewer" id=patchResult hidden>
+<div class="bar pad"><div><div class=tag>Simulation on the reference photo</div><h2>Your tracked area</h2></div><button id=clearPatch class=link>Compare whole stone</button></div>
+<div class=grid><div><div class=stage><canvas id=patchCanvas aria-label="Model changes in the tracked area"></canvas><div class=stamp id=patchStamp></div></div></div>
+<div class="pad patchCopy"><div id=patchLegend class=legend></div><div id=patchNumbers></div>
+<p id=patchText></p><p class=small>The white boundary follows the region you chose. Rays enter vertically at the same relative positions on each model. These colors show simulated bottom exits. They cannot identify actual leaking facets or predict the final appearance.</p>
+<button id=returnMotion>Back to motion study</button></div></div></article>
+<article class="plate pad" id=decisionPanel>
+<div class=bar><div><div class=tag>Recut sensitivity</div><h2 id=suggestTitle>How often does it help?</h2></div><button id=exportCases>Export trials</button></div>
+<label>Minimum modeled volume to retain <output id=minLabel>80%</output><input type=range id=minKeep min=45 max=98 step=1 value=80></label>
+<div class="bar"><div class=small id=bestLabel></div><button id=useRobust class=primary>Show best match</button></div>
+<div id=verdict></div>
+<div class=small id=weightCase></div>
+<details><summary>See every starting assumption</summary><div class=scroll id=trialTable></div>
+<p>The comparison changes the starting pavilion depth and facet family while keeping the outline, table span, crown and material fixed. For each starting solid, the selected cut must improve average upward exits by at least two percentage points, keep the weakest view within two points, and meet the volume minimum. In a tracked area, the share of bottom exits must also fall by at least two points in the level view. In all cases, average central leakage must not rise by more than two points across the five views. Only alternatives passing for your selected starting model are ranked. More passing trials rank first, then less leakage. No pass count is a probability.</p></details>
+</article>
+<article class="plate viewer" id=comparePhoto>
+<div class="bar pad"><div><div class=tag id=cutSelected></div><h2>Preview the change</h2></div><div class=switch id=revealModes><button data-reveal=gem>Studio</button><button data-reveal=map>Paths</button></div></div>
+<div id=revealStage class=stage><canvas id=revealCanvas aria-label="Before and after. Drag the divider to reveal the simulated alternative."></canvas><div class=stamp id=revealBefore>Original</div><div class=orient id=revealAfter>Simulation</div></div>
+<div class=pad><input type=range id=wipe min=0 max=100 value=46 aria-label="Before and after divider"><div class=legend id=revealKey></div>
+<p id=revealCaption class=small></p>
+<div class=actions><button id=previewCut>Open alternative in 3D</button><button id=seeChanges>Changes on the stone</button><button id=returnCut>Restore start in 3D</button><button id=rotateWipe>Move light</button><button id=saveWipe>Save comparison</button></div>
+</div></article>
+<details id=deepTrade class="plate pad"><summary>Compare light, fit and volume</summary><div class=grid><div>
+<div id=diff></div><canvas id=fitDiagram></canvas><div id=fitText></div>
+</div><div><p class=small>Tap a design. Higher means more upward exits. Further right means more modeled volume kept.</p><canvas id=frontier></canvas><div id=trade></div></div></div></details>
+<details class="plate pad"><summary>All scenarios and assumptions</summary><p>The search checks three layouts with up to nine depths each. All designs for a given outline use the same sampling grid. Small differences can be sampling noise. Angles label equivalent depth, so individual facets can have other slopes.</p>
+<p>For convex models, every vertex of the replacement must be inside every plane of the starting model. The solver permits a centered uniform shrink and vertical movement. The resulting volume ratio assumes a flawless, homogeneous stone with no polishing losses. It cannot guarantee actual yield. Heart shapes have a concave notch and skip the fit estimate.</p><div class=scroll id=table></div></details></div>
+<article class="plate pad" id=econPanel>
+<div class=bar><div><div class=tag id=econSubject></div><h2>Recut economics</h2></div><span class=tag>USD · US dollars</span></div>
+<div id=econNumbers><div class=econRow><div><div class=small id=econTag></div><b id=econNet></b></div><div id=econData></div></div>
+<p id=econMethod></p><p class=small id=econCaution></p></div>
+<div id=money class=call role=status></div>
+<div class=actions><button class=link data-guide=money>How to read costs</button><button id=compareValue hidden></button><button class=link id=econCSV>Export estimates</button></div>
+<details id=econEdit><summary>Adjust prices, weight or cutting costs</summary>
+<p>Gray numbers update automatically. Enter a figure to override it or clear it to return to automatic. An entered weight takes priority over the model. As-is value is what the stone could sell for today.</p>
+<div id=costs></div><div class=actions><button id=resetCash>Reset estimates</button><button id=undoCash hidden>Undo reset</button></div>
+</details>
+<details><summary>Compare outcomes and check assumptions</summary>
+<div id=econCases class=scroll></div>
+<p>Change equals final carats times the new price per carat, less all costs and today’s as-is value. The base case assumes no automatic price premium for a better cut. A quoted after-price overrides the percentage change.</p>
+<p>The lower and higher cases change the after-price by −20% and +30%. When a design fits, they use the lowest and highest modeled yields across starting assumptions, allowing 10% and 1% finishing loss. An entered yield holds it constant. With no fit the scenarios use 65%, 80% and 90%. These are stress tests.</p>
+<p>An entered or calibrated width scales the model volume. Carats equal cubic millimeters times approximate density divided by 200. Without scale the example weight is 1 ct unless the file includes an estimate. Set a custom density for unlisted materials.</p>
+<p>Material rates are broad planning assumptions informed by <a target=_blank rel=noopener href="https://multicolour.com/help/reports/c_report.html">a dealer’s asking prices</a>. Grades, treatment, size breaks, cutting risk and discounts can overwhelm these starting points. Unknown and custom use $20/ct until you add a value. A label or appearance cannot establish market value.</p>
+<p>The custom cost scenario starts at $96.31 for a simple round and $115.57 for other designs, based on <a href="https://www.wluckygems.de/en/faceting-services/" target=_blank rel=noopener>published German cutting fees</a>. Below 0.5 ct it uses the same minimum as a proxy. Above 2 ct the estimate scales by (final weight / 2)⁰·⁵⁵. The $20 budget alternative is illustrative. Enter actual shipping, tax and mounting costs under Other costs.</p>
+<p>Older studies open in US dollars using fixed <a href="https://www.bsp.gov.ph/Lists/RERB/Attachments/2423/22Dec2026.pdf" target=_blank rel=noopener>22 Dec 2026 reference rates</a>, with a rounded 26,000 VND per dollar for planning. See the <a href="https://www.gemselect.com/gem-info/specific-gravity.php" target=_blank rel=noopener>density reference</a>. Confirm prices and weight before cutting.</p>
+</details></article>
+</section>
+<section id=book class=screen hidden>
+<div class=grid>
+<article class="plate pad"><div class=bar><h2>Bench notes</h2><div class=tools><button id=saveNotes class=primary>Save stone</button><button id=keepTray hidden>Save tray</button></div></div>
+<p class=small id=saveState></p>
+  <div class=fields><label>Observation<select id=fieldSeen><option value="">Choose one</option><option>Pale center</option><option>Dark area</option><option>Moving flash</option><option>Uneven color</option><option>Pattern changes</option><option>Balanced appearance</option><option>Too little detail</option></select></label>
+   <label>Repeatability<select id=fieldStays><option>Untested</option><option>Stays face-up</option><option>Only on tilt</option><option>Follows the light</option><option>Follows the background</option><option>Inconclusive</option></select></label></div>
+<label>Notes for this stone<textarea id=notes maxlength=20000 rows=4 placeholder="What changed with the light or tilt? What would you test next?"></textarea></label>
+<div id=bookCheck></div><p id=noteLine class=small></p></article>
+<article class="plate pad"><h2>Keep a copy</h2>
+<p>Save stone or Save tray keeps a copy in this browser. Export a scanbook to use it on another device.</p>
+<div class=actions><button id=backup>Export stone</button><button id=saveCollection>Export tray</button><button id=restore>Open scanbook</button><button id=print>Print report</button></div>
+<p class=small>Exports can contain personal photos, macro images and report details. Printed reports are for reading only.</p>
+<button class=link data-guide=save>Files and recovery</button></article></div>
+<article class="plate pad"><div class=bar><h2>Saved stones</h2><a href="classic.html">Earlier casebook</a></div><label class=savedFilter id=filterRow hidden>Find a stone<input type=search id=findSaved placeholder="Name, shape or material" autocomplete=off></label><div id=entries></div><div id=storeMsg role=status></div></article>
+</section>
+<footer><div>Gem Recut · Personal studio</div><div class=tools><button id=method class=link>Limits &amp; privacy</button><button class=link id=startQuiz>Practice quiz</button></div></footer>
+</main>
+<dialog id=modal><div class=bar><h2 id=modalTitle></h2><button id=modalGuide aria-haspopup=dialog>Button guide</button><button id=closeModal aria-label="Close panel">Close</button></div><div id=content></div></dialog>
+<div id=toast role=status hidden></div>
+<input type=file id=cameraF accept="image/*,video/*" hidden>
+<input type=file id=sourceFile accept="image/*,video/*" hidden>
+<input type=file id=importFile accept=".json,.pdf,.png,application/pdf,application/json,image/png" hidden>
+<dialog id=controlGuide aria-labelledby=controlTitle>
+ <div class=guideHead><div class=bar><h2 id=controlTitle>Button guide</h2><button id=guideClose>Close</button></div>
+ <p id=guideContext>Choose a row to find that control. It won’t run until you tap it.</p>
+ <input id=guideSearch type=search placeholder="Find a button or task" aria-label="Find a button or task" autocomplete=off></div>
+ <div id=guideList></div>
+</dialog>
+<dialog id=manual aria-labelledby=manualTitle>
+<div class="bar manualTop"><div><div class=tag>Gem Recut</div><h2 id=manualTitle>Playbook</h2></div><button id=closeGuide>Close</button></div>
+<div class=manualBody><div id=chapterList></div><label class=phoneList>Choose a topic<select id=chapterPick></select></label><div id=chapterBody></div></div></dialog>
+<div id=paper></div>
+<script src="optics.js?v=19"></script><script src="vision.js?v=19"></script><script src="study.js?v=19"></script><script src="collection.js?v=19"></script><script src="bench.js?v=19"></script><script src="capture.js?v=19"></script><script src="planner.js?v=19"></script><script src="calibration.js?v=19"></script><script src="reference.js?v=19"></script><script src="facets.js?v=19"></script><script src="area.js?v=19"></script><script src="solid.js?v=19"></script><script src="sweep.js?v=19"></script><script src="tracking.js?v=19"></script><script src="portable.js?v=19"></script><script src="motion.js?v=19"></script><script src="decision.js?v=19"></script><script src="background.js?v=19"></script><script src="stripe.js?v=19"></script><script src="clarity.js?v=19"></script><script src="detail.js?v=19"></script><script src="field.js?v=19"></script><script src="dollars.js?v=19"></script><script src="estimate.js?v=19"></script><script src="money.js?v=19"></script><script src="identity.js?v=19"></script><script src="reading.js?v=19"></script><script src="match.js?v=19"></script><script src="twin.js?v=19"></script><script src="ideal.js?v=19"></script><script src="desk.js?v=19"></script><script src="lessons.js?v=19"></script><script src="playbook.js?v=19"></script><script src="help.js?v=19"></script><script src="journal.js?v=19"></script>
+</body></html>

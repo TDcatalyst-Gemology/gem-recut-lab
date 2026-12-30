@@ -1,0 +1,183 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gem Recut · Optical lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f3ee;color:#183831;margin:0;font:14px/1.5 system-ui}header,main{max-width:1190px;margin:auto;padding:18px 3%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #ccd4ce}strong,small{letter-spacing:1.6px;font-size:11px;font-weight:700}strong{font-size:15px}button,select{font:inherit;border:1px solid #ced9d4;background:white;color:inherit;cursor:pointer;padding:8px 13px;border-radius:24px}button:hover,button.on{background:#155746;color:white}h1,h2{font:normal 36px Georgia;margin:4px 0 14px}h2{font-size:23px}.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(270px,1fr);gap:16px}section,aside,details{background:white;border:1px solid #dce1dc;border-radius:18px;padding:18px}section{background:radial-gradient(ellipse at 48% 30%,#183d50,#0c202d 72%);color:white;border:0}canvas{display:block;width:100%}#model{height:320px;touch-action:none;cursor:grab}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair div{border-top:1px solid #41616b;padding-top:10px;min-width:0}.pair canvas{height:155px}section small{color:#aac8d0}section button{background:transparent;border-color:#486574;color:#fff;font-size:12px}label{display:block;margin-top:11px}input,select{width:100%;accent-color:#167b68;margin:5px 0}input{cursor:pointer}output{float:right;font-weight:650;font-variant-numeric:tabular-nums}p{margin:7px 0;color:#50645d}section p{color:#bcd2d8;font-size:12px}.gold{color:#ffcf76}.bar{display:flex;height:9px;overflow:hidden;border-radius:6px;margin:14px 0}.bar span{display:block}#legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}details{margin:14px 0}summary{cursor:pointer;font-weight:600}#readout{background:#eef5ef;padding:12px;border-radius:10px;margin:12px 0}.sub{font-size:12px}iframe{width:100%;height:85vh;border:0}#experiment{margin-top:14px}button:focus-visible{outline:3px solid orange}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}header,main{padding:12px}h1{font-size:29px}#model{height:235px}.pair canvas{height:110px}section,aside{padding:13px}.pair small{font-size:9px}header button{font-size:12px;padding:7px 9px}strong{font-size:12px}#legend{gap:7px;font-size:12px}}
+</style><link rel=stylesheet href="studio.css?v=guide1">
+<header><a href="index.html">Back to studio</a><strong>◇ GEM RECUT</strong><nav><button class=on id=labBtn>Optical lab</button><button id=caseBtn>Recut calculator</button></nav></header>
+<main id=lab><div class=row><h1>Gemstone studio</h1><nav><button id=start3 class=on>Guided 3D scan</button><button id=reset>Reset design</button><button class=on id=openFilm>Analyze photo or video</button></nav></div>
+<aside id="guide3" hidden>
+<div class=row><small>GUIDED 3D SCAN · LOOSE STONES</small><button id=end3>Hide guide</button></div>
+<h2 id=title3>1 · Capture the face</h2>
+<div id=steps3></div><p id=help3></p>
+<div id=face3><button id=choose3 class=on>Choose face photo or video</button> <button id=accept3>Use current face</button>
+<p id=hint3 role=status></p></div>
+<div id=work3 hidden>
+<div class=pair><div>
+<input id=input3 type=file accept="image/*,video/*" aria-label="Choose a view of this stone">
+<video id=mov3 playsinline muted controls hidden></video>
+<button id=freeze3 hidden>Use paused frame</button>
+<canvas id=preview3 hidden></canvas>
+<p id=msg3 role=status></p>
+<button id=mark3 hidden>Mark three points</button> <button id=save3 class=on hidden>Confirm this view</button>
+</div><div>
+<small>YOUR MODEL · DRAG TO ROTATE</small>
+<canvas id=twin3></canvas>
+<div id=read3></div><p id=verdict3></p>
+<div id=views3></div>
+<button id=lab3>Compare in optical lab</button> <button id=calc3>Recut calculator</button>
+</div></div>
+</div>
+<p class=sub>One stone per session. Files stay on this device. Changing the face or leaving this page clears the guided views. A silhouette cannot determine individual facet angles.</p>
+</aside>
+<aside id=film hidden>
+<div class=row><h2>From camera to model</h2><button id=clearFilm>Close & clear</button></div>
+<div class="guide"><b>1 · Film the face</b><p>Rest one stone on matte paper. Use soft daylight, tap to focus and hold straight above for 3 seconds. Slowly tilt a few degrees each way. Keep the entire edge visible. No tweezers needed.</p><b>2 · Choose your stone</b><p>Choose the material and setting below, then pick a video or tray photo. Tap a thumbnail to select one stone and confirm its outline. For a colored stone, leave Proportions only on for automatic tracking. The clip stays on your device.</p><b>3 · Check the result</b><p>Look for mint edges following just the gem. A ratio of 1.40 means 40% longer than wide. Reject outlines that include shadows or prongs. Scroll to the model for the next step.</p></div>
+<label>Material you identify<select id=scanGem></select></label>
+<div class=pair><div>
+<label>Stone setting<select id=mount><option value=ring>Set in jewelry · colored stone</option><option value=loose selected>Loose stone</option></select></label><label>Scale<select id=coin><option value=0>Proportions only</option><option value=24.26>US quarter at left · 24.26 mm</option></select></label>
+<p class=sub>For scale, place a separate quarter face-on at the same camera distance in each shot. Keep the stone near center and both outlines fully visible.</p>
+<label id=sideLabel><input type=checkbox id=nextSide> Next file is the same stone from the side</label><input id=file type=file accept="video/*,image/*" aria-label="Choose photo or video"><div id=tray></div><label>Outline · confirm after scanning<select id=scanShape></select></label><video muted playsinline controls id=movie hidden></video><p id=msg role=status>Analysis runs on this device. No footage is uploaded.</p><button id=retry hidden>Play or retry</button>
+<button id=track class=on>Find best video view</button> <button id=stopScan hidden>Stop scan</button>
+<div id=strip></div><p id=review></p><p id=optics hidden></p>
+<details id=manual><summary>Manual controls &amp; side view</summary><p>For depth, hold a loose gem by the girdle with gem tweezers. Film from the side with the widest edge level and the tip down. Pause there and tap Estimate side. For elongated stones film across the short width, with the long axis pointing toward the camera. For a separate side clip, check the box above the file picker before choosing it. Skip this for rings.</p>
+<label>Small stone · center crop<select id=zoom><option value=1>Full frame</option><option value=2>2× closer</option><option value=4>4× closer</option></select></label><p class=sub>Center the gem before cropping. Keep the whole outline visible. For pale aquamarine, try a matte charcoal background. If the coin falls outside the crop, select Proportions only.</p>
+<div class=row><button id=front class=on>Estimate face</button><button id=profile>Estimate side</button><button id=sample>Try ring demo</button></div>
+<button id=series>Check 5 video frames</button><p class=sub>Pause on a face-up view. Keep the stone steady for one second. The five numbers show length divided by width.</p></details>
+</div><div><canvas id=frame hidden></canvas><div id=visual hidden><small>SCAN MODEL · DRAG TO ROTATE</small><canvas style="height:195px;background:#102532;touch-action:none;border-radius:12px" id=replica></canvas><p class=sub>Sampled color and aspect ratio. Crown and facet pattern assumed. Depth illustrative unless measured from a loose side view. Long axis horizontal.</p></div><button hidden id=return3>Continue guided scan ↑</button><p id=measurements></p><p id=decision></p><details><summary>Is that figure eight a window?</summary><p>Remove the box lid. In diffuse light, slide a fine dark line underneath a loose stone while looking straight down. If the line moves visibly through both pale lobes, suspect leakage. If only the highlight moves with the lamp, suspect glare. Repeat at a slight tilt. A tilt-only window does not establish a face-up problem.</p></details><button id=showLab hidden>See this outline in the lab ↓</button><button id=useScan class=on hidden>Open scan in recut calculator →</button></div></div>
+<p class=sub>Mint outlines mark detected edges. Discard a result if the trace misses the stone. The video model estimates silhouette and average color. Facet layout is illustrative. Material is your selection.</p></aside>
+<aside id=shapeBox><p id=scale3></p><small>DESIGN OUTLINE</small><div class=row><label>Shape <select id=shape></select></label><label>Length / width <output id=aspectLabel></output><input type=range min=1 max=3.5 step=.01 id=aspect value=1></label></div><div id=gallery></div><p class=sub>Choose an outline to compare the model, exit map and light paths. These are simplified single-tier designs with a point base. Emerald and radiant share a clipped outline with different corners. Step cuts, extra brilliant facets and keel lines are not reconstructed. Angles describe depth relative to half the width. Tap a facet for its individual slope.</p></aside><div id=recommend><div class=row><div><small id=shapeName>DESIGN</small><h2 id=best></h2></div><nav><button id=apply>Try angle</button><button id=undo hidden>Undo</button></nav></div><div id=comparison></div><div id=chart></div><p id=reason></p><p class=sub>Model only · 35–47° in 1° steps. Green = target. Amber = current. Includes your current setting. The chart averages three light angles. The map below shows only straight-down light.</p></div>
+
+<div class=layout><section><div class=row><small id=material></small><button id=home>Reset view</button></div>
+<div class=lessons><small>COMPARE ONE RAY · TAP TO PLAY</small>
+<nav><button id=direct>Near eye · 41°</button><button id=sapphireQuick>Off axis · 38°</button><button id=leak>Leak · 49°</button></nav>
+<p>All three reset to round sapphire. Switch to <button id=quartzQuick>Quartz 38°</button> to see how the material changes the path.</p></div>
+<div id=still><svg style="display:block;width:100%;max-height:220px" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><g stroke="#a2dafe" stroke-linejoin="round"><path fill="#276fc8" d="M38 65L101 22H219L282 65L160 163Z"/><path fill="#113461" d="M38 65L160 163L282 65Z"/><path fill="#649cef" d="M101 22L160 65L219 22Z"/><path fill="#204997" d="M101 22L92 65H160L228 65L219 22L160 65Z"/><path fill="#3374ba" d="M92 65L160 163L228 65Z"/></g></svg><p>Static preview · Open the lab in Safari or Chrome with JavaScript enabled to rotate the stone.</p></div><nav><button id=glass>Transparent</button><button id=play>Trace ray</button><span id=part></span></nav><canvas id=model aria-label="Draggable faceted stone with highlighted ray"></canvas>
+<div id=verdict>
+<div id=compass></div>
+<div aria-live=polite><small id=labelRay></small><h2 id=headingRay></h2><p id=whyRay></p></div>
+</div>
+<div class=trail id=steps></div>
+<details class=teach><summary>What makes a good light path?</summary>
+<p><b>Start at the gold arrow.</b> Light enters from above. Follow it to the last arrow. A useful path sends light from a bright source toward your eye. Here the eye is straight above the table. The small diagram shows the final direction, with left and right combined. The shaded 15° zone is a teaching aid, not a grading standard.</p>
+<p><b>Good for this view.</b> A ray leaving the top near vertical could reach a face-up viewer. Your head may still block the incoming light. An angled return can flash when the stone rocks.</p>
+<p><b>Leakage.</b> Light leaving the bottom or rim is lost to this overhead view. A broad patch of bottom leakage can reveal the background through the stone, called a window. One leaking ray alone cannot diagnose a window.</p>
+<p><b>Dark does not always mean leakage.</b> A facet can reflect a dark object or your phone. Move the light or rock the stone. Alternating bright and dark facets create contrast and sparkle.</p>
+<p><b>Count direction before bounces.</b> Two reflections can send light toward you or well to the side. More reflections do not guarantee more brilliance. The arrows show one idealized path, ignoring partial reflections and absorption.</p>
+</details>
+<div class=row><p>Drag to rotate · Tap a facet to identify it</p><small class=gold id=facets></small></div>
+<div class=pair><div><small>FACE-UP · EXIT MAP</small><canvas id=topView></canvas></div><div><small>PROFILE · RAY PATH</small><canvas id=side></canvas></div></div>
+<div id=legend></div><div class=bar id=bar></div><p id=counts></p><p>Each map point is a separate ray entering straight down. Mint means a top exit in any direction, coral a bottom exit and blue a rim exit. The gold dot selects one path. Even 100% mint does not guarantee a bright stone.</p></section>
+<aside><h2>Cut parameters</h2><select id=gem aria-label=Material></select><div id=settings></div>
+<div id=readout></div><small>FOLLOW ONE RAY</small><div id=probe></div><p id=pathInfo></p><p class=sub>Try moving the entry point toward the edge. The ray may enter through a sloped crown facet and bend. Dragging the model changes your perspective only. The overhead reference stays fixed.</p></aside></div>
+<aside id=experiment><div class=row><h2>Try the same cut in two materials</h2><nav><button id=q>Quartz · 38°</button><button id=s>Sapphire · 38°</button></nav></div><p>Watch the first pavilion hit. At 38°, the ray escapes through quartz. In sapphire it reflects internally. Follow its next hit to see where it goes.</p></aside>
+<details><summary>How the model works and where it stops</summary><p>A regular polygon with a flat table, one crown tier, a vertical girdle and one pavilion tier. Width is measured across flats. Table and girdle percentages use that width. The model uses orthographic views. The profile projects the full stone, so a ray may appear inside the silhouette at a surface hit.</p><p>The comparison uses a coarser grid on the crown and table with projected-area weighting at 0°, 5° and 10° from vertical. It pools two azimuths at each nonzero tilt. Small differences can be sampling noise. The exit map uses a finer grid. For each vertical ray, the model intersects convex facet planes, refracts on entry from air and applies Snell’s law at each hit. It follows the transmitted ray whenever possible and otherwise reflects it, stopping after 24 hits. A ray hitting an exact edge may follow either adjacent face. Representative single indices ignore birefringence, color absorption, dispersion, partial reflections, inclusions and surface defects. No camera or lighting environment is modeled. The rendered color is illustrative.</p><p>The calculator is independent. Its width and depth refer to an existing stone. Enter the proposed angle there to check fit. Your casebook stays in this browser. Export cases before moving the file.</p></details></main>
+<iframe src="calculator.html?v=19" hidden title="Recut calculator" id=cases></iframe>
+<script>
+const $=id=>document.getElementById(id),D=Math.PI/180,materials=[['Sapphire',1.765,215],['Ruby',1.765,350],['Tourmaline',1.634,165],['Emerald',1.58,148],['Aquamarine',1.577,192],['Quartz',1.544,263]];
+$('gem').innerHTML=materials.map(([name,n],i)=>'<option value="'+i+'">'+name+' · RI '+n+'</option>').join('');
+const specs=[['w','Width',4,16,.1,8,' mm'],['N','Sides per tier',6,24,2,12,''],['C','Crown',15,50,.5,32,'°'],['P','Pavilion',28,55,.5,41,'°'],['T','Table',30,80,1,55,'%'],['G','Girdle',1,10,.5,3,'%'],['X','Entry from center',2,98,1,22,'%']];
+for(let [id,label,min,max,step,v] of specs)$(id==='X'?'probe':'settings').insertAdjacentHTML('beforeend','<label>'+label+'<output id="o'+id+'"></output><input type=range id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>');
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],add=(a,b,t)=>a.map((x,i)=>x+b[i]*t),mul=(a,t)=>a.map(x=>x*t);
+let planes=[],yaw=.45,pitch=.48,n,hue,w,N,C,P,T,G,X,R,A,H,B,ray;
+const designs={'Round':1,'Oval':1.4,'Cushion':1.15,'Emerald':1.45,'Baguette':1.8,'Princess':1,'Radiant':1.3,'Asscher':1,'Pear':1.55,'Marquise':2,'Heart':1,'Trillion':1.1,'Hexagon':1.16,'Octagon':1,'Kite':1.45,'Trapezoid':1.3}
+let outline=[],extent=1,reach=1,kind='Round',aspect=1
+function polygon(name,k,count=16){
+ let seq=(n,f)=>Array.from({length:n},(_,i)=>f(i*Math.PI*2/n)),power=(x,p)=>Math.sign(x)*Math.abs(x)**p
+ let a=seq(20,t=>[Math.cos(t),Math.sin(t)])
+ if(name==='Round')return seq(count,t=>[Math.cos(t-Math.PI/count)/Math.cos(Math.PI/count),Math.sin(t-Math.PI/count)/Math.cos(Math.PI/count)])
+ if(name==='Cushion')a=seq(20,t=>[power(Math.cos(t),.57),power(Math.sin(t),.57)])
+ if(name==='Hexagon')a=seq(6,t=>[Math.cos(t),Math.sin(t)])
+ if(name==='Pear')a=seq(20,t=>[Math.cos(t),Math.sin(t)*(.78-.28*Math.cos(t))])
+ if(name==='Marquise')a=seq(20,t=>[Math.cos(t),Math.sin(t)**2*Math.sign(Math.sin(t))])
+ if(name==='Heart')a=[[1,0],[.1,.84],[-.25,1],[-.65,.95],[-.92,.73],[-1,.46],[-.92,.2],[-.68,0],[-.92,-.2],[-1,-.46],[-.92,-.73],[-.65,-.95],[-.25,-1],[.1,-.84]]
+ if(name==='Trillion')a=[[1,0],[-.5,1],[-.5,-1]]
+ if(name==='Kite')a=[[1,0],[-.3,1],[-1,0],[-.3,-1]]
+ if(name==='Trapezoid')a=[[.64,1],[-.64,1],[-1,-1],[1,-1]]
+ if(['Princess','Baguette','Emerald','Radiant','Asscher','Octagon'].includes(name)){
+ let c={Emerald:.24,Radiant:.32,Asscher:.42,Octagon:.586}[name]
+ a=c?[[1,1-c],[1-c,1],[c-1,1],[-1,1-c],[-1,c-1],[c-1,-1],[1-c,-1],[1,c-1]]:[[1,1],[-1,1],[-1,-1],[1,-1]]
+ }
+ let span=i=>Math.max(...a.map(v=>v[i]))-Math.min(...a.map(v=>v[i]))
+ let sx=2*k/span(0),sy=2/span(1)
+ return a.map(([x,y])=>[x*sx,y*sy])
+}
+function insideSector(f,x,y){return f.a[0]*y-f.a[1]*x>=-1e-8&&x*f.b[1]-y*f.b[0]>=-1e-8}
+function boundary(x,y){
+ for(let i=1;i<planes.length;i+=3){let f=planes[i];if(insideSector(f,x,y))return i}
+ return 1
+}
+
+function geometry(){
+for(let [id,,,,,,unit] of specs)$('o'+id).textContent=$(id).value+unit;
+[w,N,C,P,T,G,X]=specs.map(([id])=>+$(id).value);let name;[name,n,hue]=materials[$('gem').value];
+R=w/2;A=R*T/100;H=R*Math.tan(P*D);B=w*G/100+(R-A)*Math.tan(C*D);
+kind=$('shape').value;aspect=kind==='Round'?1:+$('aspect').value
+outline=polygon(kind,aspect,N);N=outline.length
+$('N').parentElement.hidden=kind!=='Round';$('aspect').disabled=kind==='Round'
+$('aspectLabel').textContent=aspect.toFixed(2)+' × width'
+extent=Math.max(...outline.map(p=>Math.hypot(...p)))
+let g=w*G/100,ring=(r,z)=>outline.map(([x,y])=>[r*x,r*y,z])
+let a=ring(A,B),b=ring(R,g),c=ring(R,0)
+planes=[]
+function face(normal,points,type,i=0){let f={normal,points,type,k:dot(normal,points[0]),a:c[i],b:c[(i+1)%N]};planes.push(f)}
+face([0,0,1],a,'Table')
+for(let i=0;i<N;i++){
+ let j=(i+1)%N,dx=c[j][0]-c[i][0],dy=c[j][1]-c[i][1],len=Math.hypot(dx,dy),mx=dy/len,my=-dx/len,h=mx*c[i][0]+my*c[i][1]
+ let norm=z=>mul([mx,my,z],1/Math.hypot(1,z))
+ face(norm(h*(1-A/R)/(B-g)),[a[i],a[j],b[j],b[i]],'Crown',i)
+ face([mx,my,0],[b[i],b[j],c[j],c[i]],'Girdle',i)
+ face(norm(-h/H),[c[i],c[j],[0,0,-H]],'Pavilion',i)
+}
+let edge=planes[boundary(1,0)+1];reach=edge.k/edge.normal[0]/R
+$('shapeName').textContent=kind+' · '+aspect.toFixed(2)+' L/W · depth comparison'
+$('material').textContent=name+' / RI '+n;$('facets').textContent=planes.length+' facets';
+$('readout').innerHTML='Pavilion depth <output>'+H.toFixed(2)+' mm</output><br>Total height <output>'+(B+H).toFixed(2)+' mm</output><br>Critical angle <output>'+ (Math.asin(1/n)/D).toFixed(2)+'°</output>';
+}
+function trace(x,y,show=false,inc=[0,0,-1]){
+let i=boundary(x,y),wall=planes[i+1],f=planes[i],z=B
+let radial=x*wall.normal[0]+y*wall.normal[1]
+if(radial>wall.k+1e-9)return null
+if(radial<=wall.k*T/100)f=planes[0]
+else z=(f.k-x*f.normal[0]-y*f.normal[1])/f.normal[2]
+let p=[x,y,z],m=f.normal,co=-dot(inc,m),weight=co/m[2],v=add(mul(inc,1/n),m,co/n-Math.sqrt(1-(1-co*co)/(n*n))),points=show?[[x,y,B+.24*R],p]:[],first='',bounces=0;
+for(let j=0;j<24;j++){
+let t=Infinity,hit;for(let face of planes){let u=dot(face.normal,v);if(u<=1e-10)continue;let l=(face.k-dot(face.normal,p))/u;if(l>1e-8&&l<t){if(kind==='Heart'){let xx=p[0]+l*v[0],yy=p[1]+l*v[1],zz=p[2]+l*v[2]
+if(face===planes[0]){let wall=planes[boundary(xx,yy)+1];if(xx*wall.normal[0]+yy*wall.normal[1]>wall.k*T/100+1e-8)continue}
+else if(!insideSector(face,xx,yy)||(face.type==='Pavilion'?zz>1e-8:face.type==='Crown'?zz<w*G/100-1e-8:zz< -1e-8||zz>w*G/100+1e-8))continue}
+t=l;hit=face}}
+if(!hit)break;p=add(p,v,t);if(show)points.push(p);m=hit.normal;co=Math.min(1,dot(v,m));let k=1-n*n*(1-co*co);
+if(!j&&show)first=hit.type+' · '+(Math.acos(co)/D).toFixed(1)+'° incidence · '+(k<0?'internal reflection':'transmission');
+if(k>=0){if(show)points.push(add(p,add(mul(v,n),m,Math.sqrt(k)-n*co),.24*R));return {weight,exit:hit.type==='Pavilion'?1:hit.type==='Girdle'?2:0,points,first,bounces,end:hit.type}}
+v=add(v,m,-2*co);bounces++}
+return {weight,exit:3,points,first,bounces,end:'Unresolved'}}
+const colors=['#65dec4','#fc8974','#adc0f7','#818e97'],names=['Top','Pavilion','Girdle','Unresolved'];
+function ctx(id){let c=$(id),a=c.clientWidth,b=c.clientHeight;c.width=a*2;c.height=b*2;let g=c.getContext('2d');g.scale(2,2);g.translate(a/2,b/2);return [g,a,b]}
+function path(g,pts){g.beginPath();for(let p of pts)g.lineTo(...p)}
+function draw(id,yaw,pitch){
+let [g,a,b]=ctx(id),side=id==='side',scale=Math.min(a/(2.55*R*extent),b/(side?Math.max(1.9*R,B+H+.62*R):2*Math.hypot(R*extent,(B+H)/2+.24*R))),cos=Math.cos,sin=Math.sin;
+function rot([x,y,z]){let u=y*cos(yaw)+x*sin(yaw);return [x*cos(yaw)-y*sin(yaw),u*sin(pitch)+z*cos(pitch),-u*cos(pitch)+z*sin(pitch)]}
+function project([x,y,z]){let [u,v]=rot([x,y,z-(B-H)/2]);return [u*scale,-v*scale]}
+if(!side)hits=[];for(let f of planes){let [x,y,z]=rot(f.normal);if(z<1e-8)continue;if(!side)hits.push([f,f.points.map(project)]);path(g,f.points.map(project));g.closePath();let L=23+28*z+18*y+12*x+12*Math.sin(x*8+y*4);g.fillStyle='hsl('+ (hue+12*x)+' 72% '+Math.max(15,L)+'%)';if(!side&&f===picked)g.fillStyle='#efaf46';g.globalAlpha=ghost&&!side?.32:1;g.fill();g.globalAlpha=1;g.strokeStyle='#dcffff88';g.lineWidth=.8;g.stroke()}
+let route=ray.points.map(project);path(g,route);g.strokeStyle='#102533';g.lineWidth=3.6;g.stroke();g.strokeStyle='#ffdc83';g.lineWidth=1.9;g.stroke();for(let j=1;j<route.length;j++){let [x,y]=route[j-1],[u,v]=route[j];if(Math.hypot(x-u,y-v)<16)continue;g.save();g.translate((x+u)/2,(y+v)/2);g.rotate(Math.atan2(v-y,u-x));g.fillStyle='#ffe690';path(g,[[5,0],[-4,-4],[-4,4]]);g.fill();g.restore()}if(!side&&progress>=0){let idx=Math.min(route.length-2,Math.floor(progress*(route.length-1))),k=progress*(route.length-1)-idx;g.beginPath();g.arc(...route[idx].map((v,i)=>v+(route[idx+1][i]-v)*k),6,0,7);g.fillStyle='white';g.fill()}for(let p of ray.points.slice(1,-1)){g.beginPath();g.arc(...project(p),2.6,0,7);g.fillStyle='#fff3b2';g.fill()}}
+function map(){
+let [g,a,b]=ctx('topView'),s=Math.min(a,b)*.44/extent,count=[0,0,0,0],step=2.06*extent/112;
+for(let i=0;i<112;i++)for(let j=0;j<112;j++){let x=(i-55.5)*step,y=(j-55.5)*step,r=trace(x*R,y*R);if(!r)continue;count[r.exit]++;g.fillStyle=colors[r.exit];g.fillRect(x*s,-y*s,step*s+.45,step*s+.45)}
+for(let f of planes.filter(f=>f.normal[2]>.001)){path(g,f.points.map(([x,y])=>[x*s/R,y*s/R]));g.closePath();g.strokeStyle='#10273388';g.stroke()}
+g.beginPath();g.arc(s*reach*X/100,0,4,0,7);g.fillStyle='#ffe09a';g.fill();g.stroke();
+let total=count.reduce((a,b)=>a+b),pc=count.map(v=>100*v/total);
+$('legend').innerHTML=pc.map((p,i)=>count[i]||!i?'<span><i style="background:'+colors[i]+'"></i>'+names[i]+' '+p.toFixed(1)+'%</span>':'').join('');
+$('bar').innerHTML=pc.map((p,i)=>'<span style="background:'+colors[i]+';width:'+p+'%"></span>').join('');
+$('counts').textContent=total.toLocaleString()+' rays traced · '+count[3]+' unresolved'}
+function view(){draw('model',yaw,pitch)}
+function update(){picked=null;$('part').textContent="";geometry();recommend();ray=trace(R*reach*X/100,0,true);view();draw('side',0,0);map();explainRay(ray)}
+$('quartzQuick').onclick=()=>preset(5);$('sapphireQuick').onclick=()=>preset(0);let drag;
+$('model').onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];e.target.setPointerCapture(e.pointerId)};
+$('model').onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.013;pitch=drag[3]+(e.clientY-drag[1])*.013;view()}};
+$('model').onlostpointercapture=()=>drag=null;
+$('home').onclick=()=>{yaw=.45;pitch=.48;view()};
+function preset(i){setDesign("Round",1);for(let [id,,,,,v] of specs)$(id).value=v;$('gem').value=i;if(i!==-1)$('P').value=38;else $('gem').value=0;update();$('home').click()}
+$('reset').onclick=()=>preset(-1);$('q').onclick=()=>preset(5);$('s').onclick=()=>preset(0);
+function tab(isLab){$('lab').hidden=!isLab;$('cases').hidden=isLab;$('labBtn').classList.toggle('on',isLab);$('caseBtn').classList.toggle('on',!isLab);if(isLab)update();else{sendScan();window.scrollTo(0,0)}}
+$('labBtn').onclick=()=>tab(true);$('caseBtn').onclick=()=>tab(false);
+$('lab').oninput=e=>{if(!e.target.closest('#film,#shapeBox,#guide3'))update()};window.onresize=()=>{if(!$('lab').hidden)update()};function startLab(){if(typeof recommend!=="function")return;if(!$("model").clientWidth)return;update();$("still").hidden=true}requestAnimationFrame(startLab);window.addEventListener("pageshow",startLab);if(window.ResizeObserver)new ResizeObserver(startLab).observe($("model"))
+</script><script src="studio.js?v=guide1"></script></html>

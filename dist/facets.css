@@ -1,0 +1,55 @@
+#facets{margin-top:20px}
+#facets .stage{background:#102839}
+#facets .stage canvas#paneF{aspect-ratio:1.35;touch-action:none;user-select:none;-webkit-user-select:none}
+#facets .sketch{display:block;width:100%;height:135px;background:#102839;border-radius:10px;margin:8px 0}
+#howF{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+#facets .introF h1{font-size:2rem;margin:4px 0}
+#facets .introF .tools{gap:15px}
+#messageF{padding:12px 18px;background:#e7f5f2;color:#164e4e;line-height:1.45}
+#facets .stage canvas#lensF{background:white;position:absolute;top:8px;width:115px;height:115px;aspect-ratio:1;pointer-events:none;border:2px solid white;border-radius:50%;box-shadow:0 3px 12px #10253577}
+#stampF{top:auto;bottom:8px;background:#142938dd;font-size:.73rem;left:9px}
+#patchF{aspect-ratio:1.63;display:block;background:radial-gradient(#173c53,#0a202f);border-radius:12px;width:100%;margin:12px 0;touch-action:none;cursor:grab}
+#captionF b{color:var(--ink)}
+#toolsF,#actionsF,#recordF,#logF{display:flex;gap:7px;flex-wrap:wrap}
+#facets button{font-size:.9rem;padding:9px 13px}
+#facets button.link{padding:4px 0}
+#facets #pickF button{padding:8px 12px}
+#pickF{flex-wrap:wrap}
+#fitF .slope{font:normal 3.4rem Georgia;letter-spacing:-.035em;margin:11px 0;color:#135b58}
+#fitF .limits{margin:16px 0;position:relative;height:14px;background:#dae3e8;border-radius:7px}
+#fitF .limits div{position:absolute;top:1px;height:12px;border-radius:6px}
+#fitF .limits i{position:absolute;top:-5px;height:24px;width:2px;background:#183044}
+#fitF .limits span{position:absolute;top:0;width:3px;height:14px;background:#fff}
+#fitF .statLine{font-size:.9rem;padding:10px 0;border-bottom:1px solid var(--rule)}
+#fitF .small,#reviewF .small{margin-top:9px}
+#thumbsF{display:flex;align-items:flex-start;gap:10px;margin-top:14px}
+#thumbsF button{padding:6px;flex:1;max-width:50%}
+#thumbsF canvas{display:block;width:100%;aspect-ratio:1.4;border-radius:8px;background:#102839;margin-bottom:8px}
+#logF{flex-direction:column}
+#logF .saved{font-size:.9rem;padding:7px 0}
+#facets .gradeF{font-size:.88rem;color:var(--teal);background:#e7f5f2;border-radius:6px;padding:4px 7px}
+#facets .thumbHelp{display:flex;align-items:center;gap:14px}
+#facets .thumbHelp svg{max-width:42%;flex-shrink:0}
+.localFrames canvas{width:100%;border-radius:10px;display:block;margin-bottom:6px}
+.localFrames button{margin-top:6px}
+#casesArea{margin-top:14px}
+.matrixArea{display:grid;gap:5px;align-items:center;grid-template-columns:1.1fr repeat(3,1fr);font-size:.93rem;margin:6px 0 17px}
+.matrixArea b{text-align:center}
+.matrixArea button{border:1px solid transparent;padding:9px 3px;font-variant-numeric:tabular-nums}
+.matrixArea button[aria-pressed=true]{border-color:#083844;box-shadow:inset 0 0 0 1px #083844}
+#areaTools:empty{display:none}
+#areaTools{margin:9px 0}
+#areaTools button{font-size:.92rem}
+@media(max-width:1030px) and (min-width:901px){nav{order:3;width:100%}nav button{flex:1}}
+@media(max-width:760px){
+ #tabs{gap:1px}#tabs button{padding:8px 2px;font-size:.86rem}
+ #facets .introF h1{font-size:1.57rem}#facets .introF .tools{gap:10px}
+ #facets .stage canvas#paneF{aspect-ratio:1.04}
+ #facets .tools a{width:100%}
+ #facets .tools button{flex:1}#facets .tools{width:100%}
+ #actionsF{justify-content:start}#toolsF button,#actionsF button{padding:8px 10px}
+ #messageF{font-size:.95rem;padding:11px 14px}
+ #facets .viewer>.bar.pad:first-child>b{display:none}
+ #facets .columns{gap:11px}
+}
+@media(max-width:380px){#tabs button{font-size:.78rem}}
